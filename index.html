@@ -108,6 +108,17 @@ header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(
 .fo{position:absolute;left:618px;top:0;width:0;height:0}
 .fb{position:absolute;left:0;top:0;width:1090px;height:2180px;overflow:hidden;transform-origin:0 0;will-change:transform}
 .fi{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
+.fronte{position:absolute;left:calc(618px*var(--s,1));top:0;width:618px;height:850px;scale:var(--s,1);transform-origin:0 50%;z-index:3;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;outline-offset:26px;color-scheme:light;color:#3a2e2a}
+.fronte{transform-origin:0 0}.ff,.fr{position:absolute;inset:0}.ff>svg{position:absolute;inset:0;width:618px;height:850px;overflow:visible}.ff .cover{width:658px}
+.paper.pf{left:0!important;width:618px;border-radius:9px}
+.fronte.spin{transform-style:preserve-3d;pointer-events:none}.spin .ff,.spin .fr{-webkit-backface-visibility:hidden;backface-visibility:hidden}.fr{transform:rotateY(180deg)}
+.fr .sheet{clip-path:inset(-90px 616px -60px -40px)}
+#frame{transition:transform .95s cubic-bezier(.45,.05,.3,1)}.calm #frame{transition:none}
+#frame.closed:not(.opening){transform:translateX(calc(-309px*var(--s,1)*var(--q,1))) scale(var(--q,1))}
+#frame.closed #page{clip-path:inset(-90px -60px -70px 598px)}#frame.closed #page .cover{box-shadow:none}#frame.closed #page .lay{visibility:hidden}#frame.muove #page .lay{visibility:visible!important}
+.shut #mesi .r{left:1254px}.ear{cursor:pointer}#brand{cursor:pointer}
+#apri{position:absolute;right:16px;bottom:8px;line-height:44px;font-size:13px;font-weight:700;color:var(--mute);z-index:7;opacity:0;transition:opacity .3s;pointer-events:none}.shut #apri{opacity:1}
+@media (prefers-reduced-motion:reduce){#frame{transition:none}}
 .half{position:absolute;top:0;width:618px;height:850px;overflow:hidden}
 .sheet{position:absolute;left:0;top:0;width:1236px;height:850px}
 .su,.sv{position:absolute;left:0;top:0;width:100px;height:2180px;transform-origin:0 0;z-index:5}
@@ -162,6 +173,7 @@ header::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);h
 <button class="nav prev" id="prev" aria-label="Doppia pagina precedente">‹</button>
 <button class="nav next" id="next" aria-label="Doppia pagina successiva">›</button>
 <div id="selbar" hidden></div>
+<span id="apri" aria-hidden="true">Tocca l’agenda per aprirla</span>
 <button id="sync" aria-haspopup="dialog">Salvato</button>
 <div id="home" hidden><b>Per non perdere niente</b><br>In Safari tocca Condividi, poi “Aggiungi alla schermata Home”. Da lì in avanti apri sempre il journal da quell’icona.<button id="homex" aria-label="Chiudi">×</button></div>
 <div id="bk" hidden role="dialog" aria-modal="true" aria-labelledby="bkt"><div>
@@ -2695,6 +2707,39 @@ function dFine(){
   return unisci(s,campi('dicembre',{rif:[118,164,382,576,36],bel:[R+90,176,440,206,40],ob:[R+80,518,458,45],c:'#e6d8c6',bul:(x,y,i)=>G(x,y-1,.58,0,palla5([DV.re,DV.gr,DV.go][i%3],i%2))}))}
 Object.assign(TPL,{fine:tFine,f_fine:eFine,m_fine:mFine,a_fine:aFine,y_fine:yFine,j_fine:jFine,l_fine:lFine,g_fine:vFine,s_fine:sFine,o_fine:oFine,n_fine:nFine,d_fine:dFine});
 
+/* ================= the closed diary: a coffee shop on the front cover ================= */
+Object.assign(GL,{M:[[[0,-6],[8,-1],[15,-20],[21,-62],[25,-74]],[[25,-74],[29,-40],[37,-16]],[[37,-16],[47,-44],[58,-74]],[[58,-74],[57,-34],[60,-5],[67,-1],[78,-14]],76]});
+/* round shop numerals */
+const CIF={2:['M4 -56C3 -80 31 -80 29 -57C28 -40 10 -24 4 -4H31',34],0:['M18 -75C-1 -75 -1 -3 18 -3C37 -3 37 -75 18 -75z',36],7:['M4 -73H31C21 -50 14 -26 13 -2',34]};
+const cifre=(t,x,y,k,f)=>{let X=x-[...t].reduce((a,c)=>a+CIF[c][1]+13,-13)*k/2,o='';for(const c of t){o+=`<g transform="translate(${f1(X)} ${y}) rotate(${f1(jt(2))}) scale(${k})">${[[INK,11.5+3/k],[f,11.5],['#fff',2.4]].map(([q,w],i)=>`<path d="${CIF[c][0]}" stroke="${q}" stroke-width="${f1(w)}" ${i>1?'opacity=".75" transform="translate(-1.6 -1.6)" stroke-dasharray="22 400"':''}/>`).join('')}</g>`;X+=(CIF[c][1]+13)*k}return`<g fill="none">${o}</g>`};
+function fronte(){
+  let s='';const C=309,g=800,wl='#fffaf5',pe='#f7dccb',pd='#eab9a8',st=(a,b,c,d,o={})=>line(a,b,c,d,{lift:0,...o}),gl='#f4f1f4';
+  // rooftop letters on their little posts
+  s+=(()=>{let X=C-cpW('bullet',20)*.87,o='';for(const c of 'bullet'){const w=CP[c][1]*1.74;o+=c==='t'?st(X+w/2,230,X+w/2,204,{w:2.4}):[7,w-7].map(q=>st(X+q,230,X+q,200,{w:2.4})).join('');X+=w+20*1.74}return o})()+ciccio('bullet',C,206,1.74,{al:'c',f:Q.pk});
+  s+=beanP(66,66,1.15,-24)+beanP(98,50,1,30,1)+beanP(548,72,1.1,24)+beanP(520,50,.95,-34,2)+G(158,62,.36,-14,hrt(Q.ro))+G(452,60,.3,12,hrt(Q.pk))+dust(190,34,240,46,8,0)+G(309,58,.24,0,hrt(Q.re,0));
+  // cornice, wall, shop sign
+  s+=shd(rr(84,244,450,556,2),5,7)+shape(rectP(84,250,450,550),wl)+pth(rr(62,230,494,22,3),pd)+pth(`M78 252h462l-8 11h-446z`,pe);
+  s+=shape(rectP(84,318,450,18),pe)+pth(rr(118,272,382,96,12),pd)+pth(rr(126,280,366,80,8),'#fffefc')+pth(rr(132,286,354,68,6),'none','stroke-width="1" stroke-dasharray="5 4"')+brushw('journal',C,339,stai(wordW('journal'),292,.86),{al:'c',hi:8.6,lo:2})+G(156,322,.2,-10,hrt(Q.ro,0))+G(462,322,.2,10,hrt(Q.ro,0));
+  [[100,1],[518,-1]].forEach(([x,q])=>s+=pth(`M${x} 296q0 -14 ${q*10} -14`)+pth(`M${x-13} 316Q${x} 286 ${x+13} 316z`,B.br)+pth(`M${x-5} 317q5 7 10 0z`,'#ffeab5'));
+  // door
+  const dx=100,dw=164,dc=dx+dw/2;s+=shape(rectP(dx,470,dw,330),pd)+pth(`M${dx+14} 800V578A68 68 0 0 1 ${dx+dw-14} 578V800z`,pe)+pth(`M${dc-56} 582A56 56 0 0 1 ${dc+56} 582z`,gl)+pth(`M${dc-20} 582A20 20 0 0 1 ${dc+20} 582z`,'#fffefc')+[-60,-30,0,30,60].map(a=>{const r=a*Math.PI/180;return st(dc+Math.sin(r)*20,582-Math.cos(r)*20,dc+Math.sin(r)*56,582-Math.cos(r)*56,{w:1.3})}).join('')+G(dc,576,.17,0,hrt(Q.ro,0));
+  s+=shape(rectP(dc-54,592,108,122),'#fffefc')+cifre('20',dc,647,.64,Q.ro)+cifre('27',dc,706,.64,Q.ro)+pth(`M${dc-48} 622l12 -18M${dc-46} 634l20 -30M${dc+32} 708l14 -21`,'none','stroke-width="1" opacity=".5"');
+  const plaq=(x,y,w,h,c)=>pth(`M${x+12} ${y}H${x+w-12}Q${x+w-12} ${y+11} ${x+w} ${y+11}V${y+h-11}Q${x+w-12} ${y+h-11} ${x+w-12} ${y+h}H${x+12}Q${x+12} ${y+h-11} ${x} ${y+h-11}V${y+11}Q${x+12} ${y+11} ${x+12} ${y}z`,c);
+  s+=plaq(dc-50,730,100,50,Q.pk)+G(dc,756,.36,0,hrt('#fffefc',0))+pth(`M${dc+61} 668v28`,'none',`stroke="${Q.es}" stroke-width="5"`);
+  // window: the name on the glass, sweets on the sill
+  const wx=286,ww=230,wc=wx+ww/2;s+=shape(rectP(wx,470,ww,330),pd)+shape(rectP(wx+12,482,ww-24,212),'#fffefc')+pth(`M${wx+20} 690l0 0M${wx+150} 640l26 -38M${wx+168} 640l14 -20M${wx+22} 650l18 -27`,'none','stroke-width="1" opacity=".45"');
+  s+=stam('di',wc,549,.4,{al:'c',w:2.4})+word('Mariasole',wc,603,stai(wordW('Mariasole'),184,.56),{al:'c',w:2.4})+pth(`M${wc-70} 619q35 9 70 2t70 -2`,'none',`stroke="${Q.ro}" stroke-width="3"`)+spark(wc-86,556,7)+spark(wc+88,540,8)+G(wc-34,543,.13,-10,hrt(Q.re,0))+G(wc+34,543,.13,10,hrt(Q.re,0));
+  s+=G(wx+42,694,.52,0,cupcake())+G(wx+84,694,.5,0,croissant())+G(wx+134,694,.66,0,gatto('#8a7a80'))+G(wx+186,694,.5,0,moka());
+  s+=pth(rr(wx-6,694,ww+12,12,3),B.br)+shape(rectP(wx+12,716,ww-24,72),pe)+plaq(wx+28,728,ww-56,48,Q.pk)+[-44,0,44].map((a,i)=>G(wc+a,i===1?753:752,i===1?.34:.52,i-1?(i-1)*24:0,i===1?hrt('#fffefc',0):bean(i?BC[1]:BC[0]),1.3)).join('');
+  // striped awning
+  const T=386,H=482,xa=74,xb=544,ya=44,yb=574,n=14,a=(xb-xa)/n,b=(yb-ya)/n;s+=pth(`M${ya+8} ${H+22}H${yb-8}V${H+30}H${ya+8}z`,'#6b5140','stroke="none" opacity=".12"');
+  for(let i=0;i<n;i++){const c=i%2?'#fff6e6':Q.ro;s+=pth(`M${f1(xa+i*a)} ${T}H${f1(xa+(i+1)*a)}L${f1(ya+(i+1)*b)} ${H}V${H+10}A${f1(b/2)} ${f1(b/2)} 0 0 1 ${f1(ya+i*b)} ${H+10}V${H}z`,c)}s+=st(ya,H,yb,H,{w:1.4})+pth(rr(xa-6,T-9,xb-xa+12,12,3),pd);
+  // pavement
+  s+=shape(rectP(dx-8,g-7,dw+16,9),B.be)+line(26,g+2,592,g+2);
+  const pian=(x,k,c)=>G(x,g+1,k,0,[[-34,-96],[-16,-124],[2,-134],[20,-122],[36,-94]].map(([p,q],j)=>leaf(0,-44,p,q,10,j%2?5:-5,j%2?B.gn:'#d3dbc3')).join('')+pth('M-28 -46H28L20 0H-20z',c)+pth('M-32 -54H32V-44H-32z',c));
+  s+=pian(56,.78,Q.ro)+pian(562,.78,B.br)+beanP(272,820,.8,24)+beanP(296,826,.74,-34,1)+beanP(500,822,.8,40,2)+G(120,822,.17,-12,hrt(Q.ro,0))+dust(150,814,90,16,4,0)+dust(330,814,130,16,5,0);
+  return s}
+
 const stk=k=>NS[k]?`<g class="d">${NS[k]()}</g>`:`<g class="d ns">${S[k]||''}</g>`;
 
 /* ---------- state (with migration from the single-page version) ---------- */
@@ -2751,7 +2796,7 @@ function render(){
 }
 const ANNO=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
 /* months already past lie on the left, this one and the next ones stick out on the right */
-function mesi(k){const c=MONTHS.findIndex(m=>m[0]===preOf(k));$('#mesi').innerHTML=ANNO.map((t,i)=>{const m=MONTHS[i];return`<button class="${i<c?'l':'r'}${m?'':' no'}" style="top:${8+i*70}px" data-mo="${m?m[0]:'?'}" aria-label="${t}"${i===c?' aria-current="true"':''}><span>${t.slice(0,3)}</span></button>`}).join('')}
+function mesi(k){const c=k===null?-1:MONTHS.findIndex(m=>m[0]===preOf(k));$('#mesi').innerHTML=ANNO.map((t,i)=>{const m=MONTHS[i];return`<button class="${i<c?'l':'r'}${m?'':' no'}" style="top:${8+i*70}px" data-mo="${m?m[0]:'?'}" aria-label="${t}"${i===c?' aria-current="true"':''}><span>${t.slice(0,3)}</span></button>`}).join('')}
 function mark(k){if(preOf(k)!==tabsFor)drawTabs(k);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===k?'page':'false'))}
 let tabsFor=null;
 function drawTabs(k=cur){const p=preOf(k);if(p===tabsFor)return;tabsFor=p;mesi(k);$('#tabs').classList.toggle('many',baseOf(p).length>8);$('#tabs').classList.toggle('pack',baseOf(p).length>9);$('#tabs').innerHTML=baseOf(p).map(([k,t])=>`<button data-p="${p+k}" aria-label="${t.replace('Sett.','Settimana')}">${/^w[2-9]/.test(k)?`<span>Sett. </span>${k[1]}`:t}</button>`).join('');}
@@ -2763,7 +2808,7 @@ function paintMood(root=page){
   root.querySelectorAll('[data-l]').forEach(b=>{const i=+b.dataset.l;b.style.setProperty('--c',mCol(i));b.classList.toggle('on',i===mAct)});
 }
 function go(k){FLIP.drop0();cur=k;sel=null;try{localStorage.setItem(LS+'-p',k)}catch(e){}render();const b=document.querySelector(`#tabs [data-p="${k}"]`);b&&b.scrollIntoView({inline:'nearest',block:'nearest'})}
-function step(d){FLIP.finish();const k=beside(d);if(k)turn(k)}
+function step(d){FLIP.finish();const k=beside(d);if(k)turn(k);else if(d<0)BOOK.close()}
 
 /* ---------- items ---------- */
 const find=id=>P().items.find(x=>x.id===id);
@@ -2935,7 +2980,7 @@ const beside=d=>{const n=SPREADS[SPREADS.findIndex(x=>x[0]===cur)+d];return n?n[
   });
   const up=e=>{if(!w||e.pointerId!==w.id)return;const q=w;w=null;if(!q.on)return;mute=performance.now()+350;
     if(e.timeStamp-q.lt>90)q.v=0;const s=-q.d*q.v,ok=e.type==='pointerup'&&(s>.3||(q.e>.34&&s>-.25));
-    if(calm.matches){const k=beside(q.d);if(ok&&k)go(k)}else FLIP.drop(ok)};
+    if(calm.matches){const k=beside(q.d);if(ok&&k)go(k)}else FLIP.drop(ok);if(ok&&q.d<0&&!beside(-1))BOOK.close()};
   stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
   stage.addEventListener('click',e=>{if(performance.now()<mute){e.preventDefault();e.stopPropagation()}},true);
 }
@@ -3355,6 +3400,28 @@ addEventListener('paste',e=>{if(LAB.busy)return;const f=imgIn(e.clipboardData&&e
 stage.addEventListener('dragover',e=>e.preventDefault());
 stage.addEventListener('drop',e=>{e.preventDefault();const f=imgIn(e.dataTransfer&&e.dataTransfer.files);if(f)LAB.open(f)});
 
+const BOOK=(()=>{
+  const fr=$('#frame');let el=null,closed=false,busy=0;
+  const anelli=[126,186,246,604,664,724].map(y=>`<ellipse cx="24" cy="${y+5}" rx="5" ry="5.5" fill="#e3cdd0"/><path d="M24 ${y+5}C20 ${y-18} -28 ${y-18} -27 ${y+9}" fill="none" stroke="#c27c78" stroke-width="7" stroke-linecap="round"/><path d="M24 ${y+5}C20 ${y-18} -28 ${y-18} -27 ${y+9}" fill="none" stroke="#eab5ab" stroke-width="4.4" stroke-linecap="round"/><path d="M14 ${y-8}C2 ${y-14} -14 ${y-13} -21 ${y-5}" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>`).join('');
+  function build(){el=document.createElement('div');el.className='fronte';el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Bullet Journal 2027 di Mariasole. Tocca per aprire');
+    reseed('fronte');el.innerHTML=`<div class="ff"><i class="ear" style="left:71px">${ORECCHIO}</i><i class="ear" style="left:371px">${ORECCHIO}</i><div class="cover">${ANGOLI}</div><div class="paper pf"></div><svg viewBox="0 0 618 850" aria-hidden="true"><g class="d">${fronte()}</g>${anelli}</svg></div>`;
+    let d=null;el.addEventListener('pointerdown',e=>{e.stopPropagation();d=[e.clientX,e.clientY]});el.addEventListener('pointerup',e=>{e.stopPropagation();if(d&&e.clientX-d[0]<12&&Math.abs(e.clientY-d[1])<60)open();d=null});
+    el.addEventListener('click',e=>e.stopPropagation());fr.append(el)}
+  /* the inside of the cover is the left page */
+  function inside(){const b=document.createElement('div');b.className='fr';b.inert=true;const q=document.createElement('div');q.className='sheet';fill(q,cur);b.append(q);el.append(b)}
+  function place(){const r=stage.getBoundingClientRect(),q=Math.max(1,Math.min((r.width-20)/712,(r.height-44)/958)/scale);fr.style.setProperty('--q',q.toFixed(4))}
+  function face(on){closed=on;fr.classList.toggle('closed',on);document.documentElement.classList.toggle('shut',on);if(on){mesi(null);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current','false'))}else{mesi(cur);mark(cur)}}
+  const spin=(from,to,end)=>{busy=1;inside();el.classList.add('spin');fr.classList.add('muove');const P='perspective(2800px) rotateY(',a=el.animate([{transform:P+from+'deg)'},{transform:P+to+'deg)'}],{duration:950,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});let z=0;const fine=()=>{if(z)return;z=1;busy=0;fr.classList.remove('muove');end();a.cancel()};a.onfinish=fine;setTimeout(fine,1300)};
+  function open(k){if(!closed||busy)return;if(k&&state.pages[k]&&k!==cur)go(k);const end=()=>{el.remove();el=null;face(false);fr.classList.remove('opening')};if(calm.matches)return end();fr.classList.add('opening');spin(0,-180,end)}
+  function close(now){if(closed||busy)return;FLIP.finish();DRAWN.set(false);if(!$('#tray').hidden)$('#deco').click();if(zoom)$('#zoom').click();const a=document.activeElement;if(a&&a!==document.body)a.blur();if(sel){sel=null;drawItems()}
+    place();build();if(now||calm.matches)return face(true);fr.classList.add('closed','opening');void fr.offsetWidth;fr.classList.remove('opening');spin(-180,0,()=>{el.classList.remove('spin');const b=el.querySelector('.fr');b&&b.remove();face(true)})}
+  /* while it is shut, every button simply opens it */
+  const guard=e=>{if(!closed)return;const b=e.target.closest('button');if(!b)return;e.stopPropagation();e.preventDefault();const m=b.dataset.mo;open(b.dataset.p||(m!=null&&m!=='?'?m+'cover':null))};
+  document.querySelector('header').addEventListener('click',guard,true);$('#mesi').addEventListener('click',guard,true);$('#next').addEventListener('click',guard,true);$('#prev').addEventListener('click',guard,true);
+  addEventListener('keydown',e=>{if(!closed||e.target.closest('#bk'))return;if(['ArrowRight','Enter',' '].includes(e.key)&&!e.target.closest('button')){e.preventDefault();e.stopImmediatePropagation();open()}else if(/^Arrow|^Delete|^Backspace/.test(e.key))e.stopImmediatePropagation()},true);
+  page.addEventListener('click',e=>{if(e.target.closest('.ear'))close()});const br=$('#brand');br.setAttribute('role','button');br.setAttribute('aria-label','Il mio journal: chiudi l’agenda');br.onclick=()=>close();
+  return{open,close,place,get shut(){return closed||!!busy}}})();
+
 /* ---------- permanent storage on this device (no account, nothing leaves it) ---------- */
 /* every page is a document in IndexedDB, photos and fonts are files beside it; localStorage keeps a second copy of the light part */
 const STORE=(()=>{
@@ -3438,7 +3505,7 @@ function fit(){
   const r=stage.getBoundingClientRect();
   scale=zoom?(r.height-90)/850:Math.min((r.width-16)/1326,(r.height-26)/958);scale=Math.max(.25,scale);
   document.documentElement.style.setProperty('--s',scale);
-  stage.classList.toggle('zoom',zoom);DRAWN.gest();
+  stage.classList.toggle('zoom',zoom);DRAWN.gest();BOOK.place();
   const room=r.width-SW*scale>130&&!zoom;document.querySelectorAll('.nav').forEach(n=>n.style.display=room?'':'none');
 }
 const ro=new ResizeObserver(fit);ro.observe(stage);
@@ -3457,7 +3524,7 @@ function start(d){
   let k=d&&d.cur;try{k=k||localStorage.getItem(LS+'-p')}catch(e){}
   if(k==='mood'||k==='habit')k='track';
   cur=state.pages[k]?k:'cover';
-  renderTray();fit();render();state.lib.fnt.forEach(loadFont);BK.start();
+  renderTray();fit();render();BOOK.close(true);state.lib.fnt.forEach(loadFont);BK.start();
 }
 /* wait for the saved pages, but never leave the screen empty */
 let up=false;const go1=()=>{if(up)return;up=true;start({})};
