@@ -16,7 +16,7 @@
 <link rel="icon" href="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Sacramento&family=Patrick+Hand&family=Nunito:wght@500;700;800&family=Anton&family=Archivo+Black&family=Bitter:wght@800&family=Lora:wght@700&family=Poppins:wght@700&display=swap" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Sacramento&family=Patrick+Hand&family=Indie+Flower&family=Shadows+Into+Light&family=Dancing+Script&family=Kalam&family=Amatic+SC:wght@700&family=Gloria+Hallelujah&family=Reenie+Beanie&family=Satisfy&family=Architects+Daughter&family=Nunito:wght@500;700;800&family=Anton&family=Archivo+Black&family=Bitter:wght@800&family=Lora:wght@700&family=Poppins:wght@700&display=swap" crossorigin>
 <style>
 :root{color-scheme:light dark;--desk:light-dark(#f4e6e1,#42353b);--bar:light-dark(#fcf8f4,#352b30);--ui:light-dark(#4d3a3b,#f6e9e6);--mute:light-dark(#8f7674,#cbb4b2);--line:light-dark(#ecdcd4,#574850);--acc:#e07a93;--scl:light-dark(#efb7c3,#7d5665);--bg:light-dark(#f5efe8,#2b2327);--dot:light-dark(#fffefb,#3d3237)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2.5px solid var(--acc);outline-
 /* sideways iPad: the tools stand in the margin beside the journal */
 @media (min-aspect-ratio:1.18) and (min-height:700px){#ink{flex-direction:column;left:7px;right:auto;bottom:auto;top:50%;transform:translateY(-50%);margin:0;padding:6px 4px;gap:3px}#ink .grp{flex-direction:column;gap:1px}#ink>i{width:26px;height:1px;margin:2px 0}#ink .ic{height:32px}#ink .txt{padding:0 8px;font-size:13px;min-width:52px}#ink #ikx{white-space:normal;width:62px;height:auto;min-height:44px;line-height:1.15;border-radius:16px;font-size:12.5px;padding:4px}#ikp{bottom:-20px;left:58px;right:auto}.drawing #prev{visibility:hidden}}
 @media (max-width:1240px){#tabs.many button span{display:none}#tabs.many button{min-width:36px}}
-@media (max-width:1000px){#tabs.many button{min-width:34px}#tabs.many.pack button{min-width:29px;padding:0 3.6px}}
+@media (max-width:1080px){#tabs.many button{min-width:31px}#tabs.many.pack button{min-width:27px;padding:0 2.6px}}
 @media (max-width:700px){#ink{flex-wrap:wrap;justify-content:center}}
 </style>
 </head>
@@ -71,7 +71,7 @@ button:focus-visible,input:focus-visible{outline:2.5px solid var(--acc);outline-
 header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bar);position:relative;z-index:9}
 .brand{width:176px;height:44px;flex:none}
 #tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
-#tabs.many{gap:1px}#tabs.many button{padding:0 9px}
+#tabs.many{gap:1px}#tabs.many button{padding:0 8.4px}
 #tabs.pack button span{display:none}#tabs.pack button{min-width:36px}
 #tabs::-webkit-scrollbar{display:none}
 #tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;font-weight:700;font-size:15px;color:var(--mute)}
@@ -80,7 +80,7 @@ header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(
 .pill{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);font-weight:700;font-size:15px;white-space:nowrap}
 .pill.on{background:var(--ui);color:var(--bar);border-color:var(--ui)}
 .pill:disabled{opacity:.4}
-@media (max-width:1000px){#brand{display:none}#tabs{gap:0}#tabs button{padding:0 7px;font-size:14px}.pill{padding:0 9px;font-size:14px}#tabs.many button{padding:0 4.5px;font-size:13.5px}header{gap:5px}}
+@media (max-width:1080px){#brand{display:none}#tabs{gap:0}#tabs button{padding:0 7px;font-size:14px}.pill{padding:0 9px;font-size:14px}#tabs.many button{padding:0 3.4px;font-size:13.5px}header{gap:5px}}
 /* on a phone the Claude app lays its own buttons over the top of the page */
 @media (max-width:700px){header{flex-wrap:wrap;row-gap:4px}#tabs{flex:1 0 100%}.hr{flex:1 0 100%;justify-content:space-between}.hr .pill{min-width:0;padding:0 24px;font-size:15px}.hr .icn{padding:0 11px!important}#tabs button,#tabs.many button{padding:0 9px;font-size:14px}}
 </style>
@@ -91,9 +91,11 @@ header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(
   <div class="hr">
     <button id="undo" class="pill icn" disabled aria-label="Annulla" title="Annulla"><svg viewBox="0 0 24 24"><path d="M8.5 5L4 9.5L8.5 14M4.5 9.5H14a5.5 5.5 0 0 1 0 11H9"/></svg></button>
     <button id="zoom" class="pill icn" aria-pressed="false" aria-label="Zoom" title="Zoom"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5M10.5 8v5M8 10.5h5"/></svg></button>
+    <button id="fbtn" class="pill" aria-haspopup="menu" aria-expanded="false" aria-label="Font"><b>Aa</b><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
     <button id="pen" class="pill" aria-pressed="false">Disegna</button>
     <button id="deco" class="pill" aria-expanded="false">Decora</button>
   </div>
+  <div id="fmenu" role="menu" aria-label="Scegli il font" hidden></div>
 </header>
 
 <style>
@@ -160,9 +162,10 @@ header::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);h
 #bk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}#bk .bkt{background:light-dark(#fdeef1,#4a3841);color:var(--ui);border-radius:16px;padding:12px 14px;margin-top:12px}
 #selbar{position:absolute;top:10px;left:0;right:0;margin-inline:auto;width:max-content;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px;background:var(--bar);border:1px solid var(--line);border-radius:26px;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:7;max-width:calc(100% - 20px)}
 #selbar[hidden]{display:none}
-#selbar button{min-height:40px;min-width:40px;padding:0 12px;border-radius:20px;font-weight:700;font-size:14px}
-#selbar .sw{padding:0;width:32px;min-width:32px;height:32px;min-height:32px;margin:4px 2px;border-radius:50%;border:2px solid var(--bar);box-shadow:0 0 0 1.5px var(--line)}
-#selbar .fo{font-size:20px;font-weight:400}
+#selbar button{min-height:38px;min-width:36px;padding:0 10px;border-radius:19px;font-weight:700;font-size:13.5px}
+#selbar .cg{display:flex;flex-wrap:wrap;justify-content:center}
+#selbar .sw{padding:0!important;width:24px;min-width:24px;height:24px;min-height:24px!important;margin:6px 4px;position:relative;border-radius:50%;border:2px solid var(--bar);box-shadow:0 0 0 1.5px var(--line)}
+#selbar .sw::after{content:'';position:absolute;inset:-6px -4px}
 #selbar .on{background:var(--line)}
 #selbar .danger{color:#d0506d}
 #selbar i{width:1px;align-self:stretch;background:var(--line);margin:4px 2px}
@@ -185,44 +188,67 @@ header::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);h
 </div></div>
 
 <style>
-#tray{position:absolute;left:0;right:0;bottom:0;height:min(250px,42%);background:var(--bar);border-top:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.14);display:flex;flex-direction:column;z-index:8}
+#tray{position:absolute;left:8px;right:8px;bottom:8px;height:122px;background:var(--bar);border:1.5px solid var(--scl);border-radius:20px;display:flex;flex-direction:column;z-index:8;overflow:hidden}
 #tray[hidden]{display:none}
-.ttabs{display:flex;gap:4px;padding:8px 10px 4px}
-.ttabs button{flex:1;min-height:44px;border-radius:14px;font-weight:800;font-size:15px;color:var(--mute)}
-.ttabs button[aria-selected=true]{background:var(--desk);color:var(--ui)}
-#tbody{flex:1;overflow-y:auto;padding:4px 12px 14px;-webkit-overflow-scrolling:touch}
-#tbody h3{margin:10px 2px 6px;font-size:13px;font-weight:800;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
-.tile{position:relative;aspect-ratio:1;border-radius:14px;background:var(--desk);padding:7px;display:grid;place-items:center}
+#main{--dr:0px;--db:0px;--sh:0px}#main.deco{--db:134px}
+#stage{right:var(--dr)!important;bottom:var(--db)!important}.next{right:calc(10px + var(--dr))!important}#apri{right:calc(16px + var(--dr))!important}#sync{bottom:calc(8px + var(--db))!important}
+.ttop{display:flex;align-items:center;gap:8px;padding:4px 8px 0}
+.ttabs{display:flex;gap:2px}
+.ttabs button{min-height:38px;padding:0 11px;border-radius:13px;font-weight:700;font-size:13.5px;color:var(--mute)}
+.ttabs button[aria-selected=true]{background:light-dark(#fbd9e0,#6b4a54);color:var(--ui)}
+#tth{position:relative;margin-left:auto;min-width:0}#tth[hidden]{display:none}
+#tth select{-webkit-appearance:none;appearance:none;width:100%;height:36px;padding:0 26px 0 12px;border:1.5px solid var(--line);border-radius:13px;background:transparent;color:var(--ui);font:700 13.5px Nunito,system-ui,sans-serif;text-overflow:ellipsis}
+#tth select option{color:#3a2e2a;background:#fff}
+#tth svg,#fbtn svg{width:9px;height:6px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tth svg{position:absolute;right:10px;top:15px;pointer-events:none}
+#tbody{flex:1;min-height:0;display:flex;align-items:center;gap:6px;overflow:auto hidden;padding:4px 10px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+#tbody::-webkit-scrollbar{display:none}
+#tbody>*{flex:none}
+.tile{position:relative;width:62px;height:62px;border-radius:14px;padding:5px;display:grid;place-items:center}
 .tile svg,.tile img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-.tile.u{padding:0}.tile.u>button:first-child{width:100%;height:100%;padding:7px}
-.x{position:absolute;top:-4px;right:-4px;width:26px;height:26px;border-radius:50%;background:var(--ui);color:var(--bar);font:700 16px/1 Nunito}
-.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.wtile{position:relative;height:52px;border-radius:12px;background:var(--desk);display:grid;place-items:center}
-.wtile i{display:block;width:80%;height:24px;transform:rotate(-3deg);opacity:.9;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 25%,100% 50%,calc(100% - 4px) 75%,100% 100%,0 100%,4px 75%,0 50%,4px 25%)}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
-.ftile{border-radius:14px;background:var(--desk);padding:10px 12px;text-align:left;font-size:26px;line-height:1.1;min-height:64px}
-.ftile small{display:block;font:700 12px Nunito;color:var(--mute);margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);font-size:22px}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.imp{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;margin:8px 0;border-radius:16px;background:var(--acc);color:#fff;font-weight:800;overflow:hidden;cursor:pointer}
+.tile.u{padding:0}.tile.u>button:first-child{width:100%;height:100%;padding:5px}
+.x{position:absolute;top:0;right:0;width:24px;height:24px;border-radius:50%;background:var(--ui);color:var(--bar);font:700 15px/1 Nunito}
+.x::after{content:'';position:absolute;inset:-6px}
+.wtile{position:relative;width:104px;height:46px;border-radius:12px;display:grid;place-items:center}
+.wtile>button:first-child{width:100%;height:100%;display:grid;place-items:center}
+.wtile i{display:block;width:88%;height:22px;transform:rotate(-3deg);opacity:.9;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 25%,100% 50%,calc(100% - 4px) 75%,100% 100%,0 100%,4px 75%,0 50%,4px 25%)}
+.ftile{position:relative;min-height:46px;padding:0 13px;border-radius:14px;background:var(--desk);line-height:1.1;white-space:nowrap}
+.ftile.u{padding:0}.ftile.u>button:first-child{min-height:46px;padding:0 30px 0 13px;max-width:180px;overflow:hidden;text-overflow:ellipsis}.ftile .x{top:11px;right:4px}
+.imp{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:4px 14px;border-radius:14px;background:#c44d6a;color:#fff;font-weight:700;font-size:13.5px;line-height:1.2;overflow:hidden;cursor:pointer}
+.imp.im2{background:var(--desk);color:var(--ui)}
 .imp input{position:absolute;inset:0;opacity:0;font-size:16px;cursor:pointer}
-.note{font-size:14px;color:var(--mute);margin:6px 2px}
-.flist{display:flex;flex-wrap:wrap;gap:6px}
-.flist span{display:inline-flex;align-items:center;gap:8px;padding:4px 4px 4px 14px;border-radius:20px;background:var(--desk);font-size:20px}
-.flist .x{position:static}
+#fbtn{display:flex;align-items:center;gap:6px;padding:0 11px}#fbtn b{font-weight:400;font-size:21px;line-height:1;min-width:20px}
+#fmenu{position:absolute;z-index:3;width:296px;max-width:calc(100% - 16px);overflow:auto;background:var(--bar);color:var(--ui);border:1.5px solid var(--scl);border-radius:20px;box-shadow:0 10px 28px rgba(80,40,50,.2);padding:7px}
+#fmenu[hidden]{display:none}#fmenu>div{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+#fmenu button{min-height:42px;padding:0 10px;border-radius:13px;text-align:left;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fmenu [aria-checked=true]{background:light-dark(#fbd9e0,#6b4a54)}
+#fmenu .all{width:100%;margin-top:6px;text-align:center;font-weight:700;font-size:13.5px;border:1.5px solid var(--line)}
+/* sideways: a slim column in the empty margin, and the tools of the chosen piece beside it */
+@media (max-width:700px){#selbar button{padding:0 7px;font-size:13px}#selbar i{display:none}.hr #fbtn{padding:0 12px}}
+@media (min-aspect-ratio:1.1){
+#main.deco #sync:not(.bad){visibility:hidden}.ftile{overflow:hidden}
+#main.deco{--dr:146px;--db:0px}
+#tray{left:auto;right:6px;top:18px;bottom:calc(6px + var(--sh));width:138px;height:auto}
+.ttop{display:block;padding:6px 6px 0}.ttabs{display:grid;grid-template-columns:1fr 1fr}.ttabs button{min-height:34px;padding:0;font-size:13px}#tth{display:block;margin:5px 0 0}
+#tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;justify-items:center;gap:4px;overflow:hidden auto;padding:6px 6px 10px}
+#tbody>:not(.tile){grid-column:1/-1;width:100%}.ftile,.ftile.u>button:first-child{min-height:42px}.ftile{text-align:center}.ftile.u>button:first-child{width:100%;max-width:none}.imp{padding:6px 8px}.paste{min-height:46px;padding:12px 14px;border:1.6px dashed var(--mute);border-radius:14px;text-align:center;font-size:13px;color:var(--mute);overflow:hidden;outline:none}
+#selbar{left:5px;right:auto;top:50%;translate:0 -50%;margin:0;width:82px;flex-flow:column nowrap;align-items:stretch;border-radius:20px;padding:5px;max-height:calc(100% - 24px);overflow:auto;box-shadow:none;border:1.5px solid var(--scl)}
+#selbar button{padding:0 4px;min-height:36px;font-size:13px}#selbar i{width:auto;height:1px;margin:2px 6px;flex:none}
+#main.sl:not(.deco) #prev{visibility:hidden}
+#main.deco #selbar{left:auto;right:6px;top:auto;bottom:6px;translate:none;width:138px;display:grid;grid-template-columns:1fr 1fr;gap:0 4px;max-height:60%}#main.deco #selbar[hidden]{display:none}
+#main.deco #selbar i{display:none}#main.deco #selbar .cg,#main.deco #selbar [data-a=lab]{grid-column:1/-1}
+}
 #toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ui);color:var(--bar);padding:12px 18px;border-radius:22px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%)}
 </style>
 <aside id="tray" aria-label="Decorazioni" hidden>
-  <div class="ttabs" role="tablist">
+  <div class="ttop"><div class="ttabs" role="tablist">
     <button role="tab" data-tt="s" aria-selected="true">Sticker</button>
     <button role="tab" data-tt="w" aria-selected="false">Washi</button>
     <button role="tab" data-tt="t" aria-selected="false">Testo</button>
     <button role="tab" data-tt="p" aria-selected="false">Foto</button>
-    <button role="tab" data-tt="i" aria-selected="false">Importa</button>
   </div>
+  <label id="tth"><select aria-label="Tema degli sticker"></select><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></label></div>
   <div id="tbody"></div>
 </aside>
 </main>
@@ -673,7 +699,8 @@ const ckb=(k,x,y,label)=>`<button class="ck" data-k="${k}" style="left:${x}px;to
 const num=(n,x,y,st='')=>lb(n,x-16,y-13,'ph','width:32px;text-align:center;font-size:18px;line-height:26px;'+st);
 
 /* ---------- fonts ---------- */
-const FB=[{k:'b0',n:'Pennarello',fam:"'Caveat',cursive",fs:23},{k:'b1',n:'Corsivo',fam:"'Sacramento',cursive",fs:28},{k:'b2',n:'Stampatello',fam:"'Patrick Hand',cursive",fs:19}];
+const FB=[{k:'b0',n:'Pennarello',fam:"'Caveat',cursive",fs:23},{k:'b1',n:'Corsivo',fam:"'Sacramento',cursive",fs:28},{k:'b2',n:'Stampatello',fam:"'Patrick Hand',cursive",fs:19},
+  {k:'b3',n:'Diario',fam:"'Indie Flower',cursive",fs:19},{k:'b4',n:'Letterina',fam:"'Shadows Into Light',cursive",fs:20},{k:'b5',n:'Elegante',fam:"'Dancing Script',cursive",fs:21},{k:'b6',n:'Quaderno',fam:"'Kalam',cursive",fs:17.5},{k:'b7',n:'Alto e sottile',fam:"'Amatic SC',cursive",fs:24},{k:'b8',n:'Fumetto',fam:"'Gloria Hallelujah',cursive",fs:15.5},{k:'b9',n:'Biro',fam:"'Reenie Beanie',cursive",fs:26},{k:'b10',n:'Pennello',fam:"'Satisfy',cursive",fs:20},{k:'b11',n:'Ordinato',fam:"'Architects Daughter',cursive",fs:16.5}];
 const ufam=id=>'UF'+String(id).replace(/[^a-z0-9]/gi,'');
 const fonts=()=>FB.concat(state.lib.fnt.map(f=>({k:'u:'+f.id,n:f.name,fam:`'${ufam(f.id)}',cursive`,fs:22})));
 const fontOf=k=>fonts().find(f=>f.k===k)||FB[0];
@@ -2778,7 +2805,7 @@ function fill(root,k){ // draws spread k inside root
   const was=cur;cur=k;const p=P();reseed(k);const t=TPL[k]();
   root.innerHTML=`<i class="rib" style="left:628px;transform:rotate(1deg)"></i><i class="rib" style="left:664px;transform:rotate(-4deg)"></i><i class="ear" style="left:71px">${ORECCHIO}</i><i class="ear" style="left:371px">${ORECCHIO}</i><div class="cover">${ANGOLI}</div><div class="paper pl"></div><div class="paper pr"></div><svg class="tpl" viewBox="0 0 ${SW} 850" aria-hidden="true"><g class="d">${t.s}</g><g class="inkh"></g></svg><div class="lay">${t.h}</div>${spiral()}<div class="items"></div><svg class="inkp" viewBox="0 0 ${SW} 850" aria-hidden="true"></svg>`;
   const f=fontOf(state.lib.pf);root.style.setProperty('--pf',f.fam);root.style.setProperty('--pfs',f.fs+'px');
-  root.querySelectorAll('[data-f]').forEach(el=>{const v=p.f[el.dataset.f];el.value=v!=null?v:(el.dataset.d||'')});
+  root.querySelectorAll('[data-f]').forEach(el=>{const v=p.f[el.dataset.f];el.value=v!=null?v:(el.dataset.d||'');if(isTx(el)){const h=handOf(p,el.dataset.f,el.dataset.d);if(h)dress(el,h)}});
   root.querySelectorAll('[data-h]').forEach(el=>{el.className='hx s'+(p.f['h'+el.dataset.h]|0)});
   root.querySelectorAll('[data-k]').forEach(el=>el.classList.toggle('on',!!p.f[el.dataset.k]));
   root.querySelectorAll('[data-ph]').forEach(paintPhoto);
@@ -2793,6 +2820,7 @@ function render(){
   mark(cur);
   const i=SPREADS.findIndex(x=>x[0]===cur);$('#prev').disabled=i===0;$('#next').disabled=i===SPREADS.length-1;
   if(zoom)stage.scrollLeft=0;
+  FONTM.ui();if(!$('#tray').hidden&&tTab==='s'&&tShown!==thNow())renderTray();
 }
 const ANNO=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
 /* months already past lie on the left, this one and the next ones stick out on the right */
@@ -2807,7 +2835,7 @@ function paintMood(root=page){
   root.querySelectorAll('.ball').forEach(b=>{const v=p.f['m'+b.dataset.m];b.firstChild.setAttribute('fill',v!=null?mCol(v):'#fff')});
   root.querySelectorAll('[data-l]').forEach(b=>{const i=+b.dataset.l;b.style.setProperty('--c',mCol(i));b.classList.toggle('on',i===mAct)});
 }
-function go(k){FLIP.drop0();cur=k;sel=null;try{localStorage.setItem(LS+'-p',k)}catch(e){}render();const b=document.querySelector(`#tabs [data-p="${k}"]`);b&&b.scrollIntoView({inline:'nearest',block:'nearest'})}
+function go(k){if(preOf(k)!==preOf(cur))tTh=null;FLIP.drop0();cur=k;sel=null;try{localStorage.setItem(LS+'-p',k)}catch(e){}render();const b=document.querySelector(`#tabs [data-p="${k}"]`);b&&b.scrollIntoView({inline:'nearest',block:'nearest'})}
 function step(d){FLIP.finish();const k=beside(d);if(k)turn(k);else if(d<0)BOOK.close()}
 
 /* ---------- items ---------- */
@@ -2824,7 +2852,7 @@ function itemEl(it){
 }
 function drawItems(){const L=page.querySelector('.items');if(!L)return;L.innerHTML='';[...P().items].sort((a,b)=>a.z-b.z).forEach(it=>L.append(itemEl(it)));selbar()}
 const zMax=()=>P().items.reduce((m,x)=>Math.max(m,x.z),0);
-function viewCenter(){const s=stage.getBoundingClientRect(),p=page.getBoundingClientRect(),tr=$('#tray');const th=tr.hidden?0:tr.getBoundingClientRect().height;
+function viewCenter(){const s=stage.getBoundingClientRect(),p=page.getBoundingClientRect(),th=0;
   return{x:clamp((s.left+s.width/2-p.left)/scale,80,SW-80),y:clamp((s.top+(s.height-th)/2-p.top)/scale,80,770)}}
 function addItem(o){
   snap();const c=viewCenter();if(Math.abs(c.x-R)<150)c.x=R+280; // never under the rings
@@ -2843,25 +2871,26 @@ function editText(id,all){
 const TXC=['#4a4340','#d9627f','#8a72c4','#6f8fb3','#6d8c5e','#b5793f','#ffffff'];
 function selbar(){
   const b=$('#selbar'),it=sel&&find(sel);
-  if(!it){b.hidden=true;b.innerHTML='';return}
-  let h=`<button data-a="dup">Duplica</button><button data-a="up">Davanti</button><button data-a="down">Dietro</button><button data-a="r0">Raddrizza</button>`;
-  if(it.k==='t')h+=`<i></i><button data-a="edit">Scrivi</button>`+fonts().map(f=>`<button class="fo ${it.font===f.k?'on':''}" data-a="font" data-v="${esc(f.k)}" style="font-family:${f.fam}" aria-label="Font ${esc(f.n)}">Aa</button>`).join('')+'<i></i>'+TXC.map(c=>`<button class="sw" data-a="col" data-v="${c}" style="background:${c}" aria-label="Colore"></button>`).join('');
+  const room=()=>{const M=$('#main');M.classList.toggle('sl',!b.hidden);M.style.setProperty('--sh',b.hidden?'0px':b.offsetHeight+6+'px');FONTM.ui()};
+  if(!it){b.hidden=true;b.innerHTML='';return room()}
+  let h=`<button data-a="dup">Duplica</button><button data-a="up">Davanti</button><button data-a="down">Dietro</button><button data-a="r0">Dritto</button>`;
+  if(it.k==='t')h+=`<i></i><button data-a="edit">Scrivi</button>`+`<button data-a="font">Font</button>`+'<i></i><span class="cg">'+TXC.map(c=>`<button class="sw" data-a="col" data-v="${c}" style="background:${c}" aria-label="Colore"></button>`).join('')+'</span>';
   if(it.k==='s'&&it.u)h+=`<i></i><button data-a="lab">Sfondo e bordo</button>`;
   h+=`<i></i><button class="danger" data-a="del">Elimina</button>`;
-  b.innerHTML=h;b.hidden=false;
+  b.innerHTML=h;b.hidden=false;room();
 }
 $('#selbar').addEventListener('pointerdown',e=>e.preventDefault());
 $('#selbar').addEventListener('click',e=>{
   const bt=e.target.closest('[data-a]');if(!bt)return;const it=find(sel);if(!it)return;const a=bt.dataset.a;
   if(a==='del')return delSel();
   if(a==='edit')return editText(it.id);
+  if(a==='font')return FONTM.show(true);
   if(a==='lab')return LAB.open(safeUrl(it.o||it.u),it.id);
   snap();
   if(a==='dup'){const c={...it,id:uid(),x:it.x+22,y:it.y+22,z:zMax()+1};P().items.push(c);sel=c.id}
   else if(a==='up')it.z=zMax()+1;
   else if(a==='down'){const m=P().items.reduce((m,x)=>Math.min(m,x.z),0);it.z=m-1}
   else if(a==='r0')it.r=0;
-  else if(a==='font')it.font=bt.dataset.v;
   else if(a==='col')it.col=bt.dataset.v;
   touch(cur);drawItems();
 });
@@ -3087,7 +3116,7 @@ const DRAWN=(()=>{
     bar.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-checked',+b.dataset.lv===T.lv));$('#iks').classList.toggle('off',!T.lv);pad.style.cursor=e?'cell':'crosshair'}
   const pop=v=>{$('#ikp').hidden=!v;$('#iks').setAttribute('aria-expanded',!!v)};
   function set(v){if(v===on)return;on=v;pen=false;bar.hidden=pad.hidden=!v;btn.classList.toggle('on',v);btn.setAttribute('aria-pressed',v);document.documentElement.classList.toggle('drawing',v);pop(false);drop();gest();
-    if(v){const a=document.activeElement;if(a&&a!==document.body)a.blur();sel=null;if(T.t==='e')T.t='p';$('#tray').hidden=true;$('#deco').classList.remove('on');$('#deco').setAttribute('aria-expanded',false);drawItems();ui()}fit()}
+    if(v){const a=document.activeElement;if(a&&a!==document.body)a.blur();sel=null;if(T.t==='e')T.t='p';deco(false);drawItems();ui()}fit()}
   // with a Pencil the fingers are free again: they scroll and turn the pages
   const gest=()=>{pad.style.touchAction=pen?(zoom?'auto':'pan-y pinch-zoom'):'none'};
   const list=()=>P().ink||(P().ink=[]);
@@ -3128,7 +3157,7 @@ const DRAWN=(()=>{
 })();
 
 /* ---------- fields, checkboxes, habit cells, mood ---------- */
-page.addEventListener('input',e=>{const el=e.target.closest('[data-f]');if(!el)return;P().f[el.dataset.f]=el.value;touch(cur);if(el.type==='color')paintMood()});
+page.addEventListener('input',e=>{const el=e.target.closest('[data-f]');if(!el)return;const p=P(),q=el.dataset.f;if(isTx(el)){const had=p.f[q]!=null?p.f[q]:el.dataset.d||'';if(!had&&el.value){if(state.lib.wf)(p.ff=p.ff||{})[q]=state.lib.wf}else if(!el.value&&had&&p.ff&&p.ff[q]){state.lib.wf=p.ff[q];delete p.ff[q]}}p.f[q]=el.value;touch(cur);if(el.type==='color')paintMood()});
 page.addEventListener('click',e=>{
   const h=e.target.closest('[data-h]');
   if(h){snap();const k='h'+h.dataset.h,v=((P().f[k]|0)+1)%3;if(v)P().f[k]=v;else delete P().f[k];h.className='hx s'+v;touch(cur);return}
@@ -3150,45 +3179,40 @@ page.addEventListener('change',async e=>{const i=e.target.closest('[data-ph]');i
 page.addEventListener('click',e=>{const b=e.target.closest('[data-phx]');if(!b)return;e.preventDefault();snap();delete P().f[b.dataset.phx];touch(cur);paintPhoto(page.querySelector(`[data-ph="${b.dataset.phx}"]`))});
 
 /* ---------- tray ---------- */
-let tTab='s';
+let tTab='s',tTh=null,tShown='';
 const tbody=$('#tbody');
+/* the stickers of one theme at a time, starting from the month that is open */
+const THEMES=[['','Fiori',()=>Object.keys(NS).filter(k=>![CAFE,SCRAP,ALFA,ATEL,FIO,MER,WAFS,VIA,DISP,LUMI,BISC,TRAP].some(a=>a.includes(k)))],['f_','Caffè e cuori',()=>CAFE],['m_','Scrapbook',()=>SCRAP],['a_','Atelier',()=>ATEL],['y_','Fiocchi e nastri',()=>FIO],['j_','Picnic',()=>MER],['l_','Waffle e frutta',()=>WAFS],['g_','In viaggio',()=>VIA],['s_','Uva e marmellate',()=>DISP],['o_','Candele e luna',()=>LUMI],['n_','Biscotti',()=>BISC],['d_','Natale',()=>TRAP],['alfa','Lettere',()=>ALFA],['cose','Piccole cose',()=>STK]];
+const thNow=()=>tTh==='mine'&&!state.lib.stk.length?preOf(cur):tTh??preOf(cur);
 function renderTray(){
   document.querySelectorAll('[data-tt]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tt===tTab));
-  const L=state.lib;let h='';
-  const mine=()=>L.stk.length?`<h3>I tuoi sticker</h3><div class="grid">${L.stk.map(x=>`<div class="tile u"><button data-add-us="${esc(x.id)}" aria-label="Il tuo sticker"><img src="${esc(safeUrl(x.u))}" alt=""></button><button class="x" data-rm="stk" data-id="${esc(x.id)}" aria-label="Togli dalla libreria">×</button></div>`).join('')}</div>`:'';
+  const L=state.lib;let h='';const th=thNow(),se=$('#tth select');tShown=th;$('#tth').hidden=tTab!=='s';
+  const mine=()=>L.stk.map(x=>`<div class="tile u"><button data-add-us="${esc(x.id)}" aria-label="Il tuo sticker"><img src="${esc(safeUrl(x.u))}" alt=""></button><button class="x" data-rm="stk" data-id="${esc(x.id)}" aria-label="Togli dalla libreria">×</button></div>`).join('');
   if(tTab==='s'){
-    const tile=k=>`<button class="tile" data-add-s="${k}" aria-label="Sticker ${k}"><svg viewBox="0 0 100 100">${stk(k)}</svg></button>`;
-    h=`<h3>Trapunta di Natale</h3><div class="grid">${TRAP.map(tile).join('')}</div><h3>Impasto e biscotti</h3><div class="grid">${BISC.map(tile).join('')}</div><h3>Candele e luna</h3><div class="grid">${LUMI.map(tile).join('')}</div><h3>Uva e marmellate</h3><div class="grid">${DISP.map(tile).join('')}</div><h3>In viaggio</h3><div class="grid">${VIA.map(tile).join('')}</div><h3>Waffle e frutta</h3><div class="grid">${WAFS.map(tile).join('')}</div><h3>Picnic</h3><div class="grid">${MER.map(tile).join('')}</div><h3>Fiocchi e nastri</h3><div class="grid">${FIO.map(tile).join('')}</div><h3>Atelier</h3><div class="grid">${ATEL.map(tile).join('')}</div><h3>Scrapbook</h3><div class="grid">${SCRAP.map(tile).join('')}</div><h3>Lettere ritagliate</h3><div class="grid">${ALFA.map(tile).join('')}</div><h3>Caffè e cuori</h3><div class="grid">${CAFE.map(tile).join('')}</div><h3>Fiori</h3><div class="grid">${Object.keys(NS).filter(k=>!CAFE.includes(k)&&!SCRAP.includes(k)&&!ALFA.includes(k)&&!ATEL.includes(k)&&!FIO.includes(k)&&!MER.includes(k)&&!WAFS.includes(k)&&!VIA.includes(k)&&!DISP.includes(k)&&!LUMI.includes(k)&&!BISC.includes(k)&&!TRAP.includes(k)).map(tile).join('')}</div><h3>Piccole cose</h3><div class="grid">${STK.map(tile).join('')}</div>`;
-    h=mine()+h;
+    se.innerHTML=(L.stk.length?'<option value="mine">I tuoi sticker</option>':'')+THEMES.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');se.value=th;
+    h=th==='mine'?mine():THEMES.find(t=>t[0]===th)[2]().map(k=>`<button class="tile" data-add-s="${k}" aria-label="Sticker ${k}"><svg viewBox="0 0 100 100">${stk(k)}</svg></button>`).join('');
   }else if(tTab==='p'){
-    h=`<label class="imp">Crea uno sticker da una foto<input type="file" accept="image/*" data-lab></label>
-    <p class="note">Tolgo lo sfondo e aggiungo il bordo che vuoi.</p>
-    <label class="imp" style="background:var(--desk);color:var(--ui)">Aggiungi immagini così come sono<input type="file" accept="image/*,.svg" multiple data-imp="s"></label>
-    <div class="paste" contenteditable="true" role="textbox" aria-label="Incolla qui un’immagine" data-t="Oppure tieni premuto qui e incolla un’immagine copiata"></div>`+mine();
+    h=`<label class="imp">Sticker da una foto<input type="file" accept="image/*" data-lab></label>
+    <label class="imp im2">Immagini così come sono<input type="file" accept="image/*,.svg" multiple data-imp="s"></label>
+    <div class="paste" contenteditable="true" role="textbox" aria-label="Incolla qui un’immagine" data-t="Tieni premuto e incolla"></div>`+mine();
   }else if(tTab==='w'){
-    h=`<h3>Washi tape</h3><div class="wgrid">${Object.keys(WS).map(k=>{const b=wsBg(k);return`<button class="wtile" data-add-w="${k}" aria-label="Washi ${k}"><i style="background-image:${b.bg};background-size:${b.sz}"></i></button>`}).join('')}</div>`;
-    h+=L.wsh.length?`<h3>I tuoi washi</h3><div class="wgrid">${L.wsh.map(x=>`<div class="wtile"><button data-add-uw="${esc(x.id)}" style="width:100%;height:100%;display:grid;place-items:center" aria-label="Il tuo washi"><i style="background-image:url('${esc(safeUrl(x.u))}');background-size:auto 100%"></i></button><button class="x" data-rm="wsh" data-id="${esc(x.id)}" aria-label="Togli dalla libreria">×</button></div>`).join('')}</div>`:'';
-  }else if(tTab==='t'){
-    h=`<h3>Aggiungi una scritta</h3><div class="fgrid">${fonts().map(f=>`<button class="ftile" data-add-t="${esc(f.k)}" style="font-family:${f.fam}">ciao gennaio<small>${esc(f.n)}</small></button>`).join('')}</div>
-    <h3>Scrittura nelle pagine</h3><div class="chips">${fonts().map(f=>`<button class="chip ${L.pf===f.k?'on':''}" data-pf="${esc(f.k)}" style="font-family:${f.fam}">${esc(f.n)}</button>`).join('')}</div>
-    <p class="note">Tocca una scritta sulla pagina per selezionarla, toccala di nuovo per modificarla.</p>`;
+    h=L.wsh.map(x=>`<div class="wtile"><button data-add-uw="${esc(x.id)}" aria-label="Il tuo washi"><i style="background-image:url('${esc(safeUrl(x.u))}');background-size:auto 100%"></i></button><button class="x" data-rm="wsh" data-id="${esc(x.id)}" aria-label="Togli dalla libreria">×</button></div>`).join('')+Object.keys(WS).map(k=>{const b=wsBg(k);return`<button class="wtile" data-add-w="${k}" aria-label="Washi ${k}"><i style="background-image:${b.bg};background-size:${b.sz}"></i></button>`}).join('')+`<label class="imp im2">Importa washi<input type="file" accept="image/*,.svg" multiple data-imp="w"></label>`;
   }else{
-    h=`<p class="note">Porta nel journal i tuoi washi tape (immagini) e i tuoi font (.ttf, .otf, .woff).</p>
-    <label class="imp">Importa washi tape<input type="file" accept="image/*,.svg" multiple data-imp="w"></label>
-    <label class="imp">Importa font<input type="file" accept=".ttf,.otf,.woff,.woff2" multiple data-imp="f"></label>`;
-    if(L.fnt.length)h+=`<h3>I tuoi font</h3><div class="flist">${L.fnt.map(f=>`<span style="font-family:'${ufam(f.id)}',cursive">${esc(f.name)}<button class="x" data-rm="fnt" data-id="${esc(f.id)}" aria-label="Togli il font">×</button></span>`).join('')}</div>`;
+    h=FB.map(f=>`<button class="ftile" data-add-t="${f.k}" style="font-family:${f.fam};font-size:${(f.fs*1.05).toFixed(1)}px">${esc(f.n)}</button>`).join('')+L.fnt.map(f=>`<div class="ftile u"><button data-add-t="u:${esc(f.id)}" style="font-family:'${ufam(f.id)}',cursive;font-size:21px">${esc(f.name)}</button><button class="x" data-rm="fnt" data-id="${esc(f.id)}" aria-label="Togli il font">×</button></div>`).join('')+`<label class="imp im2">Importa font<input type="file" accept=".ttf,.otf,.woff,.woff2" multiple data-imp="f"></label>`;
   }
-  tbody.innerHTML=h;
+  tbody.className='t'+tTab;tbody.innerHTML=h;
 }
-document.querySelector('.ttabs').addEventListener('click',e=>{const b=e.target.closest('[data-tt]');if(b){tTab=b.dataset.tt;renderTray();tbody.scrollTop=0}});
+$('#tth select').onchange=e=>{tTh=e.target.value;renderTray();tbody.scrollTop=tbody.scrollLeft=0};
+/* the dock takes its own strip of the desk: the journal moves over instead of being covered */
+function deco(v){$('#tray').hidden=!v;$('#main').classList.toggle('deco',v);$('#deco').classList.toggle('on',v);$('#deco').setAttribute('aria-expanded',v);if(v&&tShown!==thNow())renderTray();fit();selbar()}
+document.querySelector('.ttabs').addEventListener('click',e=>{const b=e.target.closest('[data-tt]');if(b){tTab=b.dataset.tt;renderTray();tbody.scrollTop=tbody.scrollLeft=0}});
 tbody.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=state.lib;
   if(d.addS)addItem({k:'s',src:d.addS,w:110,h:110});
   else if(d.addUs){const x=L.stk.find(s=>s.id===d.addUs);if(x)addItem({k:'s',u:x.u,o:x.o||null,w:130,h:Math.round(130*(x.ar||1))})}
   else if(d.addW)addItem({k:'w',src:d.addW,w:210,h:36});
   else if(d.addUw){const x=L.wsh.find(s=>s.id===d.addUw);if(x)addItem({k:'w',u:x.u,w:220,h:40})}
-  else if(d.addT)addItem({k:'t',txt:'scrivi qui',font:d.addT,col:'#4a4340',fs:34,w:260,h:50,r:0});
-  else if(d.pf){L.pf=d.pf;touchLib();renderTray();render()}
+  else if(d.addT)addItem({k:'t',txt:'scrivi qui',font:d.addT,col:'#4a4340',fs:34*fontOf(d.addT).fs/23,w:260,h:50,r:0});
   else if(d.rm){L[d.rm]=L[d.rm].filter(x=>x.id!==d.id);touchLib();renderTray();toast('Tolto dalla libreria')}
 });
 tbody.addEventListener('input',e=>{const p=e.target.closest('.paste');if(p)p.textContent=''});
@@ -3223,7 +3247,7 @@ async function importFont(f){
   if(!ent){ent={id:'L'+uid(),u:await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(new Blob([f],{type:FT[ext]}))}),local:1}}
   ent.name=f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').slice(0,28);
   await loadFont(ent);state.lib.fnt.push(ent);touchLib();tTab='t';renderTray();
-  toast('Font aggiunto: lo trovi in Testo');
+  toast('Font aggiunto: lo trovi anche nel menu in alto');
 }
 async function loadFont(f){try{const ff=new FontFace(ufam(f.id),`url("${safeUrl(f.u)}")`);await ff.load();document.fonts.add(ff)}catch(e){}}
 
@@ -3422,6 +3446,48 @@ const BOOK=(()=>{
   page.addEventListener('click',e=>{if(e.target.closest('.ear'))close()});const br=$('#brand');br.setAttribute('role','button');br.setAttribute('aria-label','Il mio journal: chiudi l’agenda');br.onclick=()=>close();
   return{open,close,place,get shut(){return closed||!!busy}}})();
 
+/* ---------- the little font menu at the top: every box remembers the hand it was written in ---------- */
+const PEN=()=>state.lib.wf||state.lib.pf;
+const isTx=el=>el.matches('textarea,input[type=text]');
+/* k: the font of this box, or nothing to leave it as the page has it */
+function dress(el,k){
+  if(el._fs===undefined){el._fs=el.style.fontSize;el._ff=el.style.fontFamily}
+  if(!k){el.style.fontFamily=el._ff;el.style.fontSize=el._fs;return}
+  const f=fontOf(k);el.style.fontFamily=f.fam;el.style.fontSize=(el._fs?parseFloat(el._fs)*f.fs/23:f.fs).toFixed(1)+'px';
+}
+const handOf=(p,key,def)=>(p.ff&&p.ff[key])||((p.f[key]!=null&&p.f[key]!=='')||(p.f[key]==null&&def)?null:state.lib.wf||null);
+const FONTM=(()=>{
+  const b=$('#fbtn'),m=$('#fmenu');let tg=null;
+  const open=()=>!m.hidden;
+  const txt=()=>{const it=sel&&find(sel);return it&&it.k==='t'?it:null};
+  const field=()=>{const a=document.activeElement;return a&&a.closest&&a.closest('#page')&&a.dataset.f&&isTx(a)?a:null};
+  const now=()=>{const it=txt();if(it)return it.font;const el=tg||field();return el?handOf(P(),el.dataset.f,el.dataset.d)||state.lib.pf:PEN()};
+  function ui(){const f=fontOf(now());b.querySelector('b').style.fontFamily=f.fam;b.title='Font: '+f.n;b.setAttribute('aria-label','Font: '+f.n)}
+  function list(){const k=now();m.innerHTML=`<div>${fonts().map(f=>`<button role="menuitemradio" aria-checked="${f.k===k}" data-fk="${esc(f.k)}" style="font-family:${f.fam};font-size:${(f.fs*.93).toFixed(1)}px">${esc(f.n)}</button>`).join('')}</div><button class="all" data-all>Usa in tutta la doppia pagina</button>`}
+  function show(v){if(v===open())return;if(v){DRAWN.set(false);tg=field();list()}else tg=null;m.hidden=!v;b.setAttribute('aria-expanded',v);b.classList.toggle('on',v);
+    if(v){const w=m.offsetWidth,r=b.getBoundingClientRect(),h=document.querySelector('header').getBoundingClientRect(),V=window.visualViewport;m.style.left=clamp(r.left-h.left+r.width/2-w/2,8,h.width-w-8)+'px';m.style.top=r.bottom-h.top+8+'px';m.style.maxHeight=Math.max(150,(V?V.height*(V.scale||1):innerHeight)-(r.bottom-h.top)-20)+'px'}ui()}
+  const bare=()=>page.querySelectorAll('[data-f]').forEach(el=>{if(isTx(el)&&!el.value&&!(P().ff||{})[el.dataset.f])dress(el,state.lib.wf)});
+  function pick(k){const it=txt();
+    if(it){if(it.font!==k){snap();const a=fontOf(it.font),z=fontOf(k);it.font=k;it.fs*=z.fs/a.fs;const n=node(it.id),t=n&&n.querySelector('.tx');if(t){t.style.fontFamily=z.fam;t.style.fontSize=it.fs+'px'}touch(cur)}}
+    else{const el=tg;state.lib.wf=k;touchLib();
+      if(el&&el.isConnected){if(el.value){snap();(P().ff=P().ff||{})[el.dataset.f]=k;touch(cur)}else if(P().ff)delete P().ff[el.dataset.f];dress(el,k);if(document.activeElement!==el)el.focus({preventScroll:true})}
+      bare()}
+    show(false)}
+  function all(){const k=now();snap();state.lib.wf=k;touchLib();const ff=P().ff=P().ff||{};page.querySelectorAll('[data-f]').forEach(el=>{if(isTx(el)){if(el.value)ff[el.dataset.f]=k;else delete ff[el.dataset.f];dress(el,k)}});touch(cur);show(false);toast('Fatto: '+fontOf(k).n+' in tutta la doppia pagina')}
+  // the box being written in must not lose the cursor
+  [b,m].forEach(x=>x.addEventListener('mousedown',e=>e.preventDefault()));
+  b.onclick=()=>show(!open());
+  m.onclick=e=>{const q=e.target.closest('button');if(!q)return;if(q.dataset.fk)pick(q.dataset.fk);else all()};
+  addEventListener('pointerdown',e=>{if(open()&&!e.target.closest('#fmenu,#fbtn'))show(false)},true);
+  addEventListener('keydown',e=>{if(open()&&e.key==='Escape'){e.stopPropagation();show(false)}},true);
+  page.addEventListener('focusin',()=>ui());page.addEventListener('focusout',()=>setTimeout(ui,0));
+  /* with the iPad keyboard open the page slides up: the bar slides back down with it */
+  const V=window.visualViewport,H=document.querySelector('header');
+  if(V){const pin=()=>{const y=V.scale>1.02?0:Math.max(0,Math.round(V.pageTop));H.style.transform=y>1?`translateY(${y}px)`:''};V.addEventListener('resize',pin);V.addEventListener('scroll',pin);addEventListener('scroll',pin)}
+  const load=()=>FB.forEach(f=>{try{document.fonts.load('20px '+f.fam.split(',')[0],'Aàè').catch(()=>{})}catch(e){}});
+  setTimeout(load,1500);
+  return{ui,show,get now(){return now()}}})();
+
 /* ---------- permanent storage on this device (no account, nothing leaves it) ---------- */
 /* every page is a document in IndexedDB, photos and fonts are files beside it; localStorage keeps a second copy of the light part */
 const STORE=(()=>{
@@ -3515,7 +3581,7 @@ $('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
 $('#undo').onclick=undo;
 $('#brand').innerHTML=`<svg viewBox="0 0 176 44" width="176" height="44">${word('il mio journal',6,31,.32,{c:'currentColor',w:1.6})}</svg>`;
 $('#zoom').onclick=()=>{zoom=!zoom;$('#zoom').classList.toggle('on',zoom);$('#zoom').setAttribute('aria-pressed',zoom);fit();stage.scrollLeft=0};
-$('#deco').onclick=()=>{DRAWN.set(false);const t=$('#tray');t.hidden=!t.hidden;$('#deco').classList.toggle('on',!t.hidden);$('#deco').setAttribute('aria-expanded',!t.hidden)};
+$('#deco').onclick=()=>{DRAWN.set(false);deco($('#tray').hidden)};
 addEventListener('keydown',e=>{const a=document.activeElement,typing=a&&(a.matches('input,textarea')||a.isContentEditable);if(typing)return;
   if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1);else if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();delSel()}
   else if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();undo()}});

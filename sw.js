@@ -1,5 +1,5 @@
 /* opens the journal without internet; what you write is never kept here but in the device's own storage */
-const C='journal-2',F=['./','manifest.webmanifest','icon-180.png','icon-512.png'];
+const C='journal-3',F=['./','manifest.webmanifest','icon-180.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x.startsWith('journal-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
