@@ -203,6 +203,7 @@ header::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);h
 <button class="nav prev" id="prev" aria-label="Doppia pagina precedente">‹</button>
 <button class="nav next" id="next" aria-label="Doppia pagina successiva">›</button>
 <div id="selbar" hidden></div>
+<div id="sp" hidden role="group" aria-label="Lettore Spotify"><button id="spp" aria-label="Fai partire la canzone"><svg viewBox="-22 -22 44 44" aria-hidden="true"><path class="tr" d="M-6 -10L11 0L-6 10z"/><path class="pa" d="M-5.500 -9V9M5.500 -9V9"/></svg></button><button id="sps" aria-label="Spotify: canzone e altre scelte">Spotify</button></div>
 <section id="yt" hidden aria-label="Lettore">
   <div id="yth"><button id="ytp" aria-label="Fai partire la canzone"><svg viewBox="-22 -22 44 44" aria-hidden="true"><path class="tr" d="M-6 -10L11 0L-6 10z"/><path class="pa" d="M-5.500 -9V9M5.500 -9V9"/></svg></button><div id="ytt"></div><button id="yte" aria-label="Cambia video" title="Cambia video"><svg viewBox="0 0 24 24"><path d="M4 17l1-3.500L15.500 3.800a1.500 1.500 0 0 1 2.200 0l1 1a1.500 1.500 0 0 1 0 2.200L8 17.500 4 18.500z"/></svg></button><button id="ytx" aria-label="Chiudi il lettore">×</button></div>
   <div id="ytv" hidden></div><div id="ytf" hidden></div><p id="ytm" role="status" hidden></p>
@@ -270,11 +271,14 @@ header::after{content:'';position:absolute;left:0;right:0;top:calc(100% - 1px);h
 #main.deco #selbar i{display:none}#main.deco #selbar .cg,#main.deco #selbar [data-a=lab]{grid-column:1/-1}
 }
 #yt{position:absolute;z-index:8;width:232px;background:var(--bar);color:var(--ui);border:1.5px solid var(--scl);border-radius:20px;box-shadow:0 10px 26px rgba(80,40,50,.22);padding:5px;overflow:hidden}
+#sp{position:absolute;z-index:8;display:flex;align-items:center;height:44px;background:var(--bar);color:var(--ui);border:1.5px solid var(--scl);border-radius:24px;box-shadow:0 5px 14px rgba(80,40,50,.18);padding:0 2px;touch-action:none;-webkit-user-select:none;user-select:none}#sp[hidden]{display:none}
+#spp{flex:none;width:44px;height:44px;border-radius:50%}#spp svg{width:36px;height:36px;display:block;margin:auto}#sps{height:44px;padding:0 12px 0 2px;font:700 12px/1 Nunito,sans-serif;color:var(--mute)}.mv button{pointer-events:none}
+.spl{display:grid;gap:4px;max-height:236px;overflow:auto}.spl button{text-align:left;min-height:44px;padding:5px 11px;border-radius:12px;line-height:1.25}.spl b,.spl small{display:block}.spl b{font-size:13.5px}.spl small{font-size:12px;color:var(--mute)}.spl [aria-current]{background:light-dark(#fbd9e0,#6b4a54)}#ytf details .yb,#ytf details input{margin-bottom:7px;width:100%}
 #yt[hidden],#yt [hidden]{display:none!important}
 #yth{display:flex;align-items:center;gap:2px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}.mv #yth{cursor:grabbing}.mv #ytv{pointer-events:none}
 #ytt{flex:1;min-width:0;padding:0 4px;line-height:1.15}#ytt b,#ytt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ytt b{font:400 18px/1.2 'Caveat',cursive;font-weight:600}#ytt small{font-size:12px;color:var(--mute)}
 #ytp{flex:none;width:42px;height:42px;border-radius:50%;background:light-dark(#fbd9e0,#6b4a54)}#ytp svg{width:100%;height:100%;display:block}
-#ytp .tr{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round}#ytp .pa{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;display:none}#ytp.on .pa{display:block}#ytp.on .tr{display:none}#ytp.ld svg{animation:ytl 1s ease-in-out infinite alternate}
+:is(#ytp,#spp) .tr{fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round}:is(#ytp,#spp) .pa{fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;display:none}:is(#ytp,#spp).on .pa{display:block}:is(#ytp,#spp).on .tr{display:none}:is(#ytp,#spp).ld svg{animation:ytl 1s ease-in-out infinite alternate}
 #yte,#ytx{flex:none;width:32px;height:42px;display:grid;place-items:center;color:var(--mute);font:700 21px/1 Nunito,sans-serif}#yte svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 #ytv{height:200px;margin-top:5px;border-radius:14px;overflow:hidden;background:#1d1719}#ytv iframe{width:100%;height:100%;border:0;display:block}
 #ytf{padding:6px 6px 4px;font-size:13.5px;line-height:1.3;display:grid;gap:7px}#ytf p{margin:0}
@@ -2856,7 +2860,7 @@ function fill(root,k){ // draws spread k inside root
   root.querySelectorAll('[data-h]').forEach(el=>{el.className='hx s'+(p.f['h'+el.dataset.h]|0)});
   root.querySelectorAll('[data-k]').forEach(el=>el.classList.toggle('on',!!p.f[el.dataset.k]));
   root.querySelectorAll('[data-ph]').forEach(paintPhoto);
-  if(/track$/.test(k))paintMood(root);if(/song$/.test(k))YT_.paint(root,k);
+  if(/track$/.test(k))paintMood(root);if(/song$/.test(k)){YT_.paint(root,k);if(root===page)YT_.warm()}
   const L=root.querySelector('.items');[...p.items].sort((a,b)=>a.z-b.z).forEach(it=>L.append(itemEl(it)));
   paintInk(root,p.ink);
   cur=was;
@@ -3579,9 +3583,69 @@ const FONTM=(()=>{
   return{ui,show,get now(){return now()}}})();
 
 const EMBED=!/*claude*/window.claude;
-/* ---------- the little record player: YouTube, one song at a time ---------- */
+/* ---------- Spotify (Premium): plays in the page, or tells the Spotify app what to play ---------- */
+const SP=(()=>{
+  const K=LS+'-sp',W='https://api.spotify.com/v1',HOME=location.origin+location.pathname.replace(/index\.html$/,''),SC='streaming user-read-email user-read-private user-read-playback-state user-modify-playback-state';
+  let a={};try{a=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
+  const fail=c=>Object.assign(new Error(c),{c});
+  const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const rand=n=>b64(crypto.getRandomValues(new Uint8Array(n)));
+  /* the account: these keys stay on this device, outside of the journal and of its backup */
+  async function link(id){a.id=id;a.v=rand(48);a.s=rand(12);save();const h=b64(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(a.v))));
+    location.href='https://accounts.spotify.com/authorize?'+new URLSearchParams({client_id:id,response_type:'code',redirect_uri:HOME,state:a.s,scope:SC,code_challenge_method:'S256',code_challenge:h})}
+  async function token(b){let r;try{r=await fetch('https://accounts.spotify.com/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:a.id,...b})})}catch(e){throw fail('net')}
+    const j=await r.json().catch(()=>({}));if(!r.ok){if(j.error==='invalid_grant'){delete a.rt;delete a.at;save();throw fail('link')}throw fail(j.error==='invalid_client'?'id':'net')}
+    a.at=j.access_token;a.ex=Date.now()+(j.expires_in-90)*1000;if(j.refresh_token)a.rt=j.refresh_token;save();return a.at}
+  let ref=null;const at=()=>!a.rt?Promise.reject(fail('link')):a.at&&Date.now()<a.ex?Promise.resolve(a.at):ref||(ref=token({grant_type:'refresh_token',refresh_token:a.rt}).finally(()=>ref=null));
+  /* coming back from Spotify's own page. true: linked, 'other': the answer belongs to another window */
+  async function back(u){const q=new URL(u,HOME).searchParams,c=q.get('code');if(q.get('error'))throw fail('no');if(!c)return false;if(!a.v||q.get('state')!==a.s)return'other';const v=a.v;delete a.v;delete a.s;await token({grant_type:'authorization_code',code:c,redirect_uri:HOME,code_verifier:v});return true}
+  function unlink(){try{pl&&pl.disconnect()}catch(e){}pl=dev=sdk=null;cn=0;a={id:a.id};save()}
+  async function call(m,p,b,again){let r;const t=await at();try{r=await fetch(W+p,{method:m,headers:{Authorization:'Bearer '+t,...(b?{'Content-Type':'application/json'}:{})},body:b?JSON.stringify(b):undefined})}catch(e){throw fail('net')}
+    if(r.status===401&&!again){a.ex=0;return call(m,p,b,1)}
+    const x=await r.text();let j=null;try{j=JSON.parse(x)}catch(e){}
+    if(r.ok)return j;const w=(j&&j.error&&(j.error.reason||j.error.message))||x||'';
+    throw fail(r.status===404?'dev':r.status===429?'many':r.status===401?'link':r.status===403?(/premium/i.test(w)?'prem':/regist|user/i.test(w)?'user':'no403'):'net')}
+  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  async function find(t,r){const ask=async q=>((await call('GET','/search?'+new URLSearchParams({q,type:'track',limit:6}))).tracks.items||[]).filter(Boolean).map(x=>({id:x.id,t:x.name,r:x.artists.map(z=>z.name).join(', ')}));
+    let L=await ask([t,r].filter(Boolean).join(' '));if(!L.length&&t&&r)L=await ask(t);
+    if(r){const n=norm(r),i=L.findIndex(x=>{const m=norm(x.r);return m.includes(n)||m.split(' ').join('').includes(n.split(' ').join(''))});if(i>0)L.unshift(...L.splice(i,1))}return L}
+  /* the player */
+  let pl=null,cn=0,dev=null,sdk=null,wait=[],want=null,own=null,last=null,on=()=>{},poll=0,run=false;
+  const tell=s=>{run=s==='play';on(s)};
+  function got(d){dev=d;wait.splice(0).forEach(f=>f(d))}
+  function make(){if(pl)return;pl=new Spotify.Player({name:'Il mio journal',volume:1,getOAuthToken:f=>at().then(f,()=>{})});
+    pl.addListener('ready',e=>got(e.device_id));pl.addListener('not_ready',()=>{dev=null});
+    pl.addListener('initialization_error',()=>{a.app=1;save();got(null)});pl.addListener('account_error',()=>{got(null);on('err','prem')});pl.addListener('authentication_error',()=>{got(null);on('err','link')});
+    pl.addListener('autoplay_failed',()=>{if(want)on('tap')});pl.addListener('playback_error',()=>{if(want&&!a.app)on('tap')});
+    pl.addListener('player_state_changed',s=>{if(!s||a.app||!want)return;const c=s.track_window&&s.track_window.current_track;if(!c)return;const id=c.id,from=c.linked_from&&c.linked_from.id;
+      if(!own){if(s.paused||s.loading)return;if(id!==want&&from!==want&&id===last)return;own=id}
+      if(id!==own){want=null;last=id;own=null;pl.pause().catch(()=>{});tell('end');return}
+      last=id;if(s.paused){if(!s.position&&(s.track_window.previous_tracks||[]).some(x=>x.id===id)){want=null;own=null;tell('end')}else tell('')}else if(!s.loading)tell('play')})}
+  /* asked for as soon as a page of songs is open, so that the first tap can already make a sound */
+  function warm(){if(!a.rt||a.app||sdk)return sdk;if(window.Spotify&&Spotify.Player){make();return sdk=Promise.resolve()}return sdk=new Promise((go,no)=>{window.onSpotifyWebPlaybackSDKReady=()=>{make();go()};const s=document.createElement('script');s.src='https://sdk.scdn.co/spotify-player.js';s.onerror=()=>{sdk=null;s.remove();no(fail('net'))};document.head.append(s)})}
+  const touch_=()=>{if(pl&&!a.app){try{pl.activateElement()}catch(e){}if(!dev&&Date.now()-cn>6000){cn=Date.now();pl.connect()}}};
+  const here=()=>dev?Promise.resolve(dev):new Promise((go,no)=>{const t=setTimeout(()=>{wait=wait.filter(f=>f!==g);no(fail('slow'))},9000),g=d=>{clearTimeout(t);d?go(d):no(fail(a.app?'app':'link'))};wait.push(g)});
+  async function there(){const L=((await call('GET','/me/player/devices')).devices||[]).filter(d=>!d.is_restricted&&d.name!=='Il mio journal');const d=L.find(x=>x.type==='Tablet')||L.find(x=>x.is_active)||L[0];if(!d)throw fail('open');return d.id}
+  let n=0;
+  async function play(id){const t=++n,ok=()=>{if(t!==n)throw fail('old')};clearInterval(poll);want=id;own=null;touch_();
+    if(!a.app){await warm();ok();if(pl&&!dev)touch_();let d;try{d=await here()}catch(e){ok();if(e.c!=='app')throw e}ok();
+      if(d){const go=x=>call('PUT','/me/player/play?device_id='+x,{uris:['spotify:track:'+id]});
+        try{await go(d)}catch(e){ok();if(e.c!=='dev')throw e;await new Promise(r=>setTimeout(r,1200));ok();try{await go(d)}catch(e){ok();if(e.c!=='dev')throw e;dev=null;pl.disconnect();cn=Date.now();pl.connect();d=await here();ok();await go(d)}}
+        ok();setTimeout(()=>{if(t===n&&want===id&&!run)on('tap')},5000);return}}
+    const d=await there();ok();await call('PUT','/me/player/play?device_id='+d,{uris:['spotify:track:'+id]});ok();tell('play');watch(t,id)}
+  function watch(t,id){let seen=0;clearInterval(poll);poll=setInterval(async()=>{if(document.hidden)return;try{const s=await call('GET','/me/player');if(t!==n)return clearInterval(poll);const c=s&&s.item&&s.item.id;if(!s)return;
+      if(!own&&s.is_playing&&c)own=c;if(own&&c&&c!==own){clearInterval(poll);if(s.is_playing)call('PUT','/me/player/pause').catch(()=>{});want=null;return tell('end')}if(s.is_playing)seen=1;if(seen&&s.is_playing!==run)tell(s.is_playing?'play':'')}catch(e){}},4000)}
+  async function pause(){n++;clearInterval(poll);tell('');if(a.app)return call('PUT','/me/player/pause').catch(()=>{});if(pl)return pl.pause().catch(()=>{})}
+  /* true if the song that was there could go on */
+  async function resume(){if(!want||!own&&a.app)return false;touch_();if(a.app){const t=n;try{await call('PUT','/me/player/play')}catch(e){return false}tell('play');watch(t,want);return true}
+    if(!pl||!dev)return false;const t=n;await pl.resume();setTimeout(()=>{if(t===n&&want&&!run)on('tap')},4000);return true}
+  return{link,back,tap:()=>touch_(),unlink,find,play,pause,resume,warm,HOME,set on(f){on=f},get linked(){return!!a.rt},get id(){return a.id||''},get app(){return!!a.app},set app(v){if(v)a.app=1;else delete a.app;save();n++;want=null;own=null;if(v&&pl)pl.pause().catch(()=>{});if(!v&&!pl)sdk=null}}})();
+const STORE_flush=async()=>{saveLocal();if(typeof STORE!=='undefined')try{await STORE.flush()}catch(e){}};
+/* ---------- the little record player: Spotify in a tiny pill, YouTube if one prefers; one song at a time ---------- */
 const YT_=(()=>{
   const box=$('#yt'),vid=$('#ytv'),form=$('#ytf'),bt=$('#ytp'),ti=$('#ytt');
+  const pill=$('#sp'),sb=$('#spp');let far=0;
   let now=null,pl=null,ready=null,ok=false,st='',tok=0,res=[],hint;
   const F=(k,i)=>{const f=state.pages[k].f;return[f['t'+i],f['r'+i]].map(v=>(v||'').trim())};
   const ask=(k,i)=>F(k,i).filter(Boolean).join(' ');
@@ -3590,7 +3654,7 @@ const YT_=(()=>{
   const idOf=u=>{const m=/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live|v)\/)([\w-]{11})(?![\w-])/.exec(u)||/^\s*([\w-]{11})\s*$/.exec(u);return m?m[1]:null};
   /* the triangle on the page: two bars while its song is playing */
   function paint(root=page,k=cur){root.querySelectorAll('[data-pl]').forEach(a=>{const me=now&&now.k===k&&String(now.i)===a.dataset.pl,on=me&&st==='play';a.classList.toggle('on',!!on);a.classList.toggle('ld',!!(me&&st==='load'));a.setAttribute('aria-pressed',!!on)})}
-  function set(s){st=s;paint();bt.classList.toggle('on',s==='play');bt.classList.toggle('ld',s==='load');bt.setAttribute('aria-label',s==='play'?'Ferma la canzone':'Fai partire la canzone')}
+  function set(s){st=s;paint();sb.classList.toggle('on',s==='play');sb.classList.toggle('ld',s==='load');sb.setAttribute('aria-label',s==='play'?'Ferma la canzone':'Fai partire la canzone');clearTimeout(far);if(now&&now.sp&&!s)far=setTimeout(()=>{if(now&&now.sp&&!st&&box.hidden)pill.hidden=true},180000);bt.classList.toggle('on',s==='play');bt.classList.toggle('ld',s==='load');bt.setAttribute('aria-label',s==='play'?'Ferma la canzone':'Fai partire la canzone')}
   const say=t=>{const e=$('#ytm');e.textContent=t||'';e.hidden=!t};
   function api(){return ready||(ready=new Promise((go,no)=>{
     const make=()=>{const d=document.createElement('div');vid.append(d);pl=new YT.Player(d,{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',playerVars:{playsinline:1,rel:0,origin:location.origin},events:{
@@ -3600,44 +3664,79 @@ const YT_=(()=>{
       onError:()=>{clearTimeout(hint);const id=res.shift();if(id&&now){keep(now.k,now.i,id);load(id)}else{set('');if(now){delete state.pages[now.k].f['y'+now.i];touch(now.k);edit('YouTube non lascia ascoltare questo video fuori dal suo sito. Prova una versione “lyrics” o “audio”.',' lyrics')}}}}})};
     if(window.YT&&YT.Player)return make();
     window.onYouTubeIframeAPIReady=make;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ready=null;s.remove();no()};document.head.append(s)}))}
-  const load=id=>{set('load');say('');form.hidden=true;vid.hidden=false;pl.loadVideoById(id)};
+  const load=id=>{$('#yte').hidden=false;set('load');say('');form.hidden=true;vid.hidden=false;pl.loadVideoById(id)};
   async function start(id){const t=tok;if(ok)return load(id);form.hidden=true;vid.hidden=false;set('load');say('Un attimo…');
     try{await api()}catch(e){if(t===tok){set('');say('Serve internet per ascoltare')}return}if(t===tok&&now)load(id)}
   async function look(q){const r=await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=5&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(state.lib.yk));
     if(!r.ok){let c='';try{c=(await r.json()).error.errors[0].reason}catch(e){}throw c||r.status}return(await r.json()).items.map(x=>x.id.videoId).filter(Boolean)}
   async function play(k,i){
     const q=ask(k,i);if(!q){toast('Scrivi prima il titolo della canzone');return}
-    if(now&&now.k===k&&now.i===i&&now.q===q&&!vid.hidden&&ok)return flip();
+    const sp=SP.linked&&state.pages[k].f['pv'+i]!=='y';
+    if(sp&&now&&now.sp&&now.k===k&&now.i===i&&now.q===q&&now.id)return flip();
+    if(!sp&&now&&!now.sp&&now.k===k&&now.i===i&&now.q===q&&!vid.hidden&&ok)return flip();
     if(pl&&ok){try{pl.pauseVideo()}catch(e){}}
+    if(now&&now.sp&&!sp)SP.pause();
+    if(sp)return spot(k,i,q);
+    pill.hidden=true;$('#yte').hidden=false;
     const t=++tok;now={k,i,q};res=[];box.hidden=false;place();const[a,b]=F(k,i);ti.innerHTML=`<b>${esc(a||b)}</b>${a&&b?`<small>${esc(b)}</small>`:''}`;say('');
     const id=saved(k,i);if(id)return start(id);
-    if(!state.lib.yk)return edit();
+    if(!state.lib.yk)return SP.linked?edit():door();
     set('load');form.hidden=true;vid.hidden=false;say('Cerco la canzone…');api().catch(()=>{});
     try{const L=await look(q);if(t!==tok)return;if(!L.length)return edit('Non ho trovato questa canzone.');res=L.slice(1);keep(k,i,L[0]);start(L[0])}
     catch(e){if(t===tok)edit(/quota|limit/i.test(e)?'Per oggi le ricerche automatiche sono finite.':/key|403|400|referer|forbidden|access/i.test(e)?'La chiave non funziona: controllala qui sotto.':'Non riesco a cercare: controlla internet.')}}
-  function flip(){if(!now)return;if(!ok||vid.hidden){play(now.k,now.i);return}if(st==='play'||st==='load'){pl.pauseVideo();set('')}else{set('load');pl.playVideo();hint=setTimeout(()=>{if(st==='load'){set('');say('Tocca il video per farla partire')}},3500)}}
+  /* ---- Spotify ---- */
+  const keptS=(k,i)=>{const m=/^(\w{22})\|([^]*)$/.exec(state.pages[k].f['sp'+i]||'');return m&&m[2]===ask(k,i)?m[1]:null};
+  const WHY={net:'Serve internet per ascoltare',prem:'Spotify dice che il tuo Premium non è attivo',many:'Troppe richieste: riprova fra un minuto',user:'Spotify non riconosce la tua email: aggiungila in “User Management”',slow:'Spotify non risponde: tocca ancora il triangolo',no403:'Spotify non lascia ascoltare questa canzone qui',dev:'Spotify non risponde: tocca ancora il triangolo'};
+  function oops(e){if(e.c==='old')return;set('');if(e.c==='link'||e.c==='id'){SP.unlink();now.sp=0;pill.hidden=true;box.hidden=false;$('#yte').hidden=true;return door(e.c==='id'?'Il Client ID non è giusto: controllalo.':'Il collegamento con Spotify è scaduto: rifallo qui.')}
+    if(e.c==='open'){card('Apri un attimo l’app Spotify, poi torna qui e tocca il triangolo.');return}toast(WHY[e.c]||WHY.slow)}
+  async function spot(k,i,q,id){const t=++tok;clearTimeout(hint);const[T,A]=F(k,i);now={k,i,q,sp:1,id:id||keptS(k,i),L:null};box.hidden=true;vid.hidden=true;pill.hidden=false;place();SP.tap();
+    try{const ready=SP.warm();if(ready)ready.catch(()=>{});if(!SP.app)await SP.pause();if(t!==tok)return;set('load');
+      if(!now.id){const L=await SP.find(T,A);if(t!==tok)return;if(!L.length){now.L=[];set('');return card('Non ho trovato questa canzone su Spotify.')}now.L=L;now.id=L[0].id}
+      if(now.id!==keptS(k,i)){state.pages[k].f['sp'+i]=now.id+'|'+q;touch(k)}
+      await SP.play(now.id)}catch(e){if(t===tok){if(e.c!=='old'&&SP.app&&e.c!=='open')SP.pause();oops(e)}}}
+  SP.on=(s,w)=>{if(!now||!now.sp)return;if(s==='err')return oops({c:w});if(s==='tap'){if(st!=='play'){set('');toast('Tocca ▶ ancora una volta')}return}if(s==='end'){now.end=1;return set('')}if(s==='play')now.end=0;set(s)};
+  async function swing(){if(st==='play'||st==='load'){tok++;SP.pause();return set('')}
+    const t=tok,w=now;set('load');let ok=false;try{ok=!w.end&&await SP.resume()}catch(e){}if(!ok&&t===tok&&now===w)spot(w.k,w.i,w.q,w.id)}
+  /* what is behind the word Spotify: the song, the other results, and the few choices there are */
+  async function card(m){if(!now)return;const w=now;$('#yte').hidden=true;pill.hidden=true;box.hidden=false;vid.hidden=true;form.hidden=false;say('');
+    const draw=()=>{const L=w.L,me=L&&L.find(x=>x.id===w.id),[T,A]=F(w.k,w.i);ti.innerHTML=`<b>${esc(me?me.t:T||A)}</b><small>${esc(me?me.r:T&&A)}</small>`;
+      form.innerHTML=`${m?`<p>${m}</p>`:''}${w.id?`<a class="yb" href="https://open.spotify.com/track/${w.id}" target="_blank" rel="noopener">Apri in Spotify</a>`:''}${!L?'<p>Cerco le altre versioni…</p>':L.length?`<p>Non è questa? Scegli tu:</p><div class="spl">${L.map(x=>`<button data-sp="${x.id}"${x.id===w.id?' aria-current="true"':''}><b>${esc(x.t)}</b><small>${esc(x.r)}</small></button>`).join('')}</div>`:''}<details><summary>Altro</summary><button class="yb y2" data-y="app">${SP.app?'Suona dal journal':'Suona dall’app Spotify'}</button><button class="yb y2" data-y="yt">Usa YouTube per questa</button><button class="yb y2" data-y="bye">Scollega Spotify</button></details>`;place()};
+    draw();if(!w.L){const[T,A]=F(w.k,w.i);try{w.L=await SP.find(T,A)}catch(e){w.L=[]}if(now===w&&!box.hidden&&!vid.offsetWidth)draw()}}
+  /* the first time: the way in */
+  function door(m){$('#yte').hidden=true;edit(m||'Collega Spotify una volta sola: poi trovo e suono io le canzoni.',null,1)}
+  const come=async u=>{try{const r=await SP.back(u);if(r===true){toast('Spotify è collegato');SP.warm();if(now&&!now.sp){const n=now;now=null;play(n.k,n.i)}}return r}catch(e){toast(e.c==='no'?'Collegamento annullato':'Non sono riuscita a collegare Spotify: riprova');return false}};
+  function flip(){if(!now)return;if(now.sp)return swing();if(!ok||vid.hidden){play(now.k,now.i);return}if(st==='play'||st==='load'){pl.pauseVideo();set('')}else{set('load');pl.playVideo();hint=setTimeout(()=>{if(st==='load'){set('');say('Tocca il video per farla partire')}},3500)}}
   /* choosing the video by hand: a link pasted once is remembered with the song */
-  function edit(m,x=''){clearTimeout(hint);if(pl&&ok)try{pl.pauseVideo()}catch(e){}set('');vid.hidden=true;form.hidden=false;say('');
-    form.innerHTML=`<p>${m||'Scegli il video una volta sola, poi me lo ricordo.'}</p><a class="yb" href="https://www.youtube.com/results?search_query=${encodeURIComponent(now.q+x)}" target="_blank" rel="noopener">1. Cerca su YouTube</a><input id="ytl" type="text" inputmode="url" autocomplete="off" placeholder="2. Incolla qui il link" aria-label="Link del video">${res.length?'<button class="yb y2" data-y="next">Prova il risultato dopo</button>':''}<details${/chiave/.test(m||'')?' open':''}><summary>${state.lib.yk?'Chiave YouTube':'Fai tutto da solo'}</summary><p>Con una chiave gratuita di Google trovo io il primo risultato.</p><input id="ytk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${state.lib.yk?'Chiave salvata':'Incolla qui la chiave'}" aria-label="Chiave YouTube"></details>`;place()}
+  function edit(m,x,d){x=x||'';clearTimeout(hint);if(pl&&ok)try{pl.pauseVideo()}catch(e){}set('');vid.hidden=true;form.hidden=false;say('');
+    const yt=`<a class="yb${d?' y2':''}" href="https://www.youtube.com/results?search_query=${encodeURIComponent(now.q+x)}" target="_blank" rel="noopener">1. Cerca su YouTube</a><input id="ytl" type="text" inputmode="url" autocomplete="off" placeholder="2. Incolla qui il link" aria-label="Link del video">`;
+    form.innerHTML=d?`<p>${m}</p><input id="spc" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Client ID" aria-label="Client ID di Spotify" value="${esc(SP.id)}"><button class="yb" data-y="link">Collega Spotify</button><details><summary>Dove trovo il Client ID?</summary><p>1. Entra su Spotify per sviluppatori e tocca “Create app”.</p><p>2. In “Redirect URI” incolla l’indirizzo del journal.</p><p>3. Salva, copia il “Client ID” e incollalo qui sopra.</p><a class="yb y2" href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">Apri Spotify per sviluppatori</a><button class="yb y2" data-y="copy">Copia l’indirizzo del journal</button></details><details><summary>Usa YouTube</summary>${yt}</details>`
+      :`<p>${m||'Scegli il video una volta sola, poi me lo ricordo.'}</p>${yt}${res.length?'<button class="yb y2" data-y="next">Prova il risultato dopo</button>':''}${SP.linked?'<button class="yb y2" data-y="spo">Torna a Spotify</button>':''}<details${/chiave/.test(m||'')?' open':''}><summary>${state.lib.yk?'Chiave YouTube':'Fai tutto da solo'}</summary><p>Con una chiave gratuita di Google trovo io il primo risultato.</p><input id="ytk" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${state.lib.yk?'Chiave salvata':'Incolla qui la chiave'}" aria-label="Chiave YouTube"></details>`;place()}
+  form.addEventListener('toggle',()=>place(),true);
   form.addEventListener('input',e=>{const v=e.target.value.trim();
     if(e.target.id==='ytl'){const id=idOf(v);if(id){e.target.blur();res=[];keep(now.k,now.i,id);start(id)}else if(/youtu/.test(v)&&v.length>22)toast('Questo link non porta a un video')}
     else if(e.target.id==='ytk'&&/^[\w-]{30,60}$/.test(v)){state.lib.yk=v;touchLib();e.target.blur();toast('Chiave salvata');const n=now;now=null;play(n.k,n.i)}});
-  form.addEventListener('click',e=>{if(e.target.closest('[data-y=next]')&&res.length){const id=res.shift();keep(now.k,now.i,id);start(id)}});
-  function close(){tok++;if(pl&&ok)try{pl.stopVideo()}catch(e){}now=null;set('');box.hidden=true}
-  bt.onclick=flip;$('#ytx').onclick=close;$('#yte').onclick=()=>{if(!now)return;if(form.hidden)edit();else{const id=saved(now.k,now.i);if(id){form.hidden=true;vid.hidden=false;if(!ok)start(id)}}};
+  form.addEventListener('click',e=>{const g=e.target.closest('[data-sp]'),o=e.target.closest('[data-y]'),y=o&&o.dataset.y;
+    if(g){const n=now,L=n.L;spot(n.k,n.i,n.q,g.dataset.sp);now.L=L;return}
+    if(y==='link'){const v=$('#spc').value.trim();if(/[?&]code=/.test(v)){come(v).then(r=>{if(r==='other')toast('Questo codice non va più bene: ricomincia')});return}if(!/^[0-9a-f]{32}$/i.test(v)){toast('Il Client ID ha 32 lettere e numeri');return}o.textContent='Vado su Spotify…';STORE_flush().then(()=>SP.link(v));return}
+    if(y==='copy'){navigator.clipboard.writeText(SP.HOME).then(()=>toast('Indirizzo copiato'),()=>toast(SP.HOME));return}
+    if(y==='app'){SP.app=!SP.app;const n=now;spot(n.k,n.i,n.q,n.id);return}
+    if(y==='bye'){SP.pause();SP.unlink();now=null;set('');box.hidden=pill.hidden=true;toast('Spotify è scollegato');return}
+    if(y==='yt'||y==='spo'){const n=now;if(n.sp)SP.pause();if(y==='yt')state.pages[n.k].f['pv'+n.i]='y';else delete state.pages[n.k].f['pv'+n.i];touch(n.k);now=null;set('');box.hidden=true;play(n.k,n.i);return}if(e.target.closest('[data-y=next]')&&res.length){const id=res.shift();keep(now.k,now.i,id);start(id)}});
+  function close(){if(now&&now.sp){box.hidden=true;pill.hidden=false;place();return}tok++;if(pl&&ok)try{pl.stopVideo()}catch(e){}now=null;set('');box.hidden=true}
+  bt.onclick=flip;sb.onclick=flip;$('#sps').onclick=()=>card();$('#ytx').onclick=close;$('#yte').onclick=()=>{if(!now)return;if(form.hidden)edit();else{const id=saved(now.k,now.i);if(id){form.hidden=true;vid.hidden=false;if(!ok)start(id)}}};
   /* it can be put wherever it is less in the way */
   let at=null;try{at=JSON.parse(localStorage.getItem(LS+'-yt'))}catch(e){}
-  function place(){if(box.hidden)return;const m=$('#main').getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,x=at?at[0]*m.width:(m.width-w)/2,y=at?at[1]*m.height:12;box.style.left=clamp(x,6,Math.max(6,m.width-w-6))+'px';box.style.top=clamp(y,6,Math.max(6,m.height-h-6))+'px'}
-  {const g=$('#yth');let d=null;g.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;d=[e.clientX-box.offsetLeft,e.clientY-box.offsetTop];try{g.setPointerCapture(e.pointerId)}catch(_){}box.classList.add('mv')});
-    g.addEventListener('pointermove',e=>{if(!d)return;const m=$('#main').getBoundingClientRect();at=[(e.clientX-d[0])/m.width,(e.clientY-d[1])/m.height];place()});
-    const up=()=>{if(!d)return;d=null;box.classList.remove('mv');if(at){const m=$('#main').getBoundingClientRect();at=[box.offsetLeft/m.width,box.offsetTop/m.height];try{localStorage.setItem(LS+'-yt',JSON.stringify(at))}catch(e){}}};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)}
+  function place(){const box=pill.hidden?$('#yt'):pill;if(box.hidden)return;const m=$('#main').getBoundingClientRect(),w=box.offsetWidth,h=box.offsetHeight,x=at?at[0]*m.width:(m.width-w)/2,y=at?at[1]*m.height:12;box.style.left=clamp(x,6,Math.max(6,m.width-w-6))+'px';box.style.top=clamp(y,6,Math.max(6,m.height-h-6))+'px'}
+  for(const[box,g]of[[$('#yt'),$('#yth')],[pill,pill]]){let d=null,z=null,drop=0;g.addEventListener('click',e=>{if(Date.now()-drop<120){e.stopPropagation();e.preventDefault()}},true);g.addEventListener('pointerdown',e=>{if(box===pill){z=[e.clientX,e.clientY];d=[e.clientX-box.offsetLeft,e.clientY-box.offsetTop];return}if(e.target.closest('button'))return;d=[e.clientX-box.offsetLeft,e.clientY-box.offsetTop];try{g.setPointerCapture(e.pointerId)}catch(_){}box.classList.add('mv')});
+    g.addEventListener('pointermove',e=>{if(!d)return;if(z){if(Math.hypot(e.clientX-z[0],e.clientY-z[1])<8)return;z=null;box.classList.add('mv');try{g.setPointerCapture(e.pointerId)}catch(_){}}const m=$('#main').getBoundingClientRect();at=[(e.clientX-d[0])/m.width,(e.clientY-d[1])/m.height];place()});
+    const up=()=>{if(!d)return;d=null;const mv=box.classList.contains('mv');box.classList.remove('mv');if(mv)drop=Date.now();if(z||!mv){z=null;return}if(at){const m=$('#main').getBoundingClientRect();at=[box.offsetLeft/m.width,box.offsetTop/m.height];try{localStorage.setItem(LS+'-yt',JSON.stringify(at))}catch(e){}}};g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up)}
   new ResizeObserver(place).observe($('#main'));
   page.addEventListener('click',e=>{const a=e.target.closest('[data-pl]');if(!a)return;
     const i=a.dataset.pl;
     // inside Claude other sites cannot be shown: there the search opens in a new page
-    if(!EMBED){const q=ask(cur,i);if(!q){e.preventDefault();toast('Scrivi prima il titolo della canzone')}else a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);return}
+    if(!EMBED){const q=ask(cur,i);if(!q){e.preventDefault();toast('Scrivi prima il titolo della canzone')}else a.href='https://open.spotify.com/search/'+encodeURIComponent(q);return}
     e.preventDefault();play(cur,i)});
-  return{paint,play,close}})();
+  return{paint,play,close,come,warm:()=>{if(EMBED&&SP.linked)try{const w=SP.warm();if(w)w.catch(()=>{})}catch(e){}}}})();
 
 /* ---------- permanent storage on this device (no account, nothing leaves it) ---------- */
 /* every page is a document in IndexedDB, photos and fonts are files beside it; localStorage keeps a second copy of the light part */
@@ -3750,7 +3849,10 @@ function start(d){
 }
 /* wait for the saved pages, but never leave the screen empty */
 let up=false;const go1=()=>{if(up)return;up=true;start({})};
-STORE.boot().then(()=>{if(up){if(!drag)render();renderTray();BK.due()}else go1()});setTimeout(go1,5000);
+/* the way back from Spotify's page */
+const spotifyBack=async()=>{const u=location.href;if(!/[?&](code|error)=/.test(location.search))return;history.replaceState(null,'',location.pathname);const r=await YT_.come(u);
+  if(r==='other'){const h=$('#home');h.innerHTML='<b>Quasi fatto</b><br>Se usi il journal dall’icona sulla schermata Home: tocca Copia, torna lì e incolla nella casella “Client ID”, poi tocca “Collega Spotify”.<br><button id="hc" style="min-height:44px;margin-top:8px;padding:0 20px;border-radius:14px;background:#c44d6a;color:#fff;font-weight:800">Copia</button><button id="homex" aria-label="Chiudi">×</button>';h.hidden=false;$('#homex').onclick=()=>h.hidden=true;$('#hc').onclick=()=>navigator.clipboard.writeText(u).then(()=>toast('Copiato'),()=>toast('Non riesco a copiare'))}};
+STORE.boot().then(()=>{setTimeout(spotifyBack,300);if(up){if(!drag)render();renderTray();BK.due()}else go1()});setTimeout(go1,5000);
 }
 </script>
 </body>
