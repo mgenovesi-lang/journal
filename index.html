@@ -2864,7 +2864,7 @@ function paintMood(root=page){
   root.querySelectorAll('.ball').forEach(b=>{const v=p.f['m'+b.dataset.m];b.firstChild.setAttribute('fill',v!=null?mCol(v):'#fff')});
   root.querySelectorAll('[data-l]').forEach(b=>{const i=+b.dataset.l;b.style.setProperty('--c',mCol(i));b.classList.toggle('on',i===mAct)});
 }
-function go(u){const[k,z]=parse(u);if(preOf(k)!==preOf(cur))tTh=null;FLIP.drop0();cur=k;side=z;sel=null;try{localStorage.setItem(LS+'-p',k)}catch(e){}render();const b=document.querySelector(`#tabs [data-p="${k}"]`);b&&b.scrollIntoView({inline:'nearest',block:'nearest'})}
+function go(u){const[k,z]=parse(u);if(preOf(k)!==preOf(cur))tTh=null;FLIP.drop0();cur=k;side=z;sel=null;try{localStorage.setItem(LS+'-p',k+':'+z)}catch(e){}render();const b=document.querySelector(`#tabs [data-p="${k}"]`);b&&b.scrollIntoView({inline:'nearest',block:'nearest'})}
 function step(d){FLIP.finish();const k=beside(d);if(k)turn(k);else if(d<0)BOOK.close()}
 
 /* ---------- items ---------- */
@@ -3503,7 +3503,7 @@ const BOOK=(()=>{
   function place(){const r=stage.getBoundingClientRect(),q=solo?1:Math.max(1,Math.min((r.width-20)/712,(r.height-44)/958)/scale);fr.style.setProperty('--q',q.toFixed(4))}
   function face(on){closed=on;fr.classList.toggle('closed',on);document.documentElement.classList.toggle('shut',on);if(on){mesi(null);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current','false'))}else{mesi(cur);mark(cur)}}
   const spin=(from,to,end)=>{busy=1;inside();el.classList.add('spin');fr.classList.add('muove');const P='perspective(2800px) rotateY(',a=el.animate([{transform:P+from+'deg)'},{transform:P+to+'deg)'}],{duration:950,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});let z=0;const fine=()=>{if(z)return;z=1;busy=0;fr.classList.remove('muove');end();a.cancel()};a.onfinish=fine;setTimeout(fine,1300)};
-  function open(k){if(!closed||busy)return;if(k&&state.pages[k]&&k!==cur)go(k);const end=()=>{el.remove();el=null;face(false);fr.classList.remove('opening')};if(calm.matches)return end();fr.classList.add('opening');spin(0,-180,end)}
+  function open(k){if(!closed||busy)return;if(k&&state.pages[k]&&(solo||k!==cur))go(k);const end=()=>{el.remove();el=null;face(false);fr.classList.remove('opening')};if(calm.matches)return end();fr.classList.add('opening');spin(0,-180,end)}
   function close(now){if(closed||busy)return;FLIP.finish();DRAWN.set(false);if(!$('#tray').hidden)$('#deco').click();if(zoom)$('#zoom').click();const a=document.activeElement;if(a&&a!==document.body)a.blur();if(sel){sel=null;drawItems()}
     place();build();if(now||calm.matches)return face(true);fr.classList.add('closed','opening');void fr.offsetWidth;fr.classList.remove('opening');spin(-180,0,()=>{el.classList.remove('spin');const b=el.querySelector('.fr');b&&b.remove();face(true)})}
   /* while it is shut, every button simply opens it */
@@ -3661,7 +3661,7 @@ addEventListener('keydown',e=>{const a=document.activeElement,typing=a&&(a.match
 function start(d){
   let k=d&&d.cur;try{k=k||localStorage.getItem(LS+'-p')}catch(e){}
   if(k==='mood'||k==='habit')k='track';
-  cur=state.pages[k]?k:'cover';
+  const[q,z]=parse(k||'cover');cur=state.pages[q]?q:'cover';side=cur===q&&(z===0||z===1)?z:half1(cur);
   renderTray();fit();render();BOOK.close(true);state.lib.fnt.forEach(loadFont);BK.start();
 }
 /* wait for the saved pages, but never leave the screen empty */
