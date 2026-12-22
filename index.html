@@ -3046,7 +3046,7 @@ const FLIP={get on(){return FLIP0.on||LEAF.on},grab(t,d,l){solo?LEAF.grab(t,d):F
 /* which half is showing: everything else follows from two classes on the sheet */
 function vista(){const c=document.documentElement;c.classList.toggle('solo',solo);c.dataset.n=half1(cur)?1-side:side;page.classList.toggle('v0',solo&&!side);page.classList.toggle('v1',solo&&!!side);$('#frame').style.setProperty('--ox',solo&&side?618:0);
   const r=page.getBoundingClientRect();page.querySelectorAll('.lay :is(input,textarea,button,a)').forEach(e=>{const q=solo&&e.getBoundingClientRect();e.inert=!!q&&((q.left+q.width/2-r.left)/(r.width/SW)>R)!==!!side})}
-stage.addEventListener('click',e=>{if(!solo||zoom||FLIP.on||DRAWN.on||BOOK.shut||e.target.closest('.it,button,.fronte'))return;if(pt(e).x-side*R<-8)step(-1)});
+stage.addEventListener('click',e=>{if(!solo||zoom||FLIP.on||DRAWN.on||BOOK.shut||!e.detail||e.target.closest('.it,button,input,textarea,a,label,.ball,.fronte'))return;if(pt(e).x-side*R<-8)step(-1)});
 page.addEventListener('pointerdown',e=>{if(!solo)side=pt(e).x>R?1:0},true);
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 /* go to a spread by turning the page towards it */
