@@ -135,7 +135,7 @@ header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(
 .solo #frame:has(.v1) #pad{clip-path:inset(0 0 0 618px)}.solo #frame:has(.v0) #pad{clip-path:inset(0 618px 0 0)}
 .flip.one{width:618px}.face{position:absolute;inset:0;overflow:hidden;border-radius:9px}.face>.sheet{left:calc(-1*var(--o))}
 .face.lft{left:-618px;right:auto;width:618px;border-radius:14px 0 0 14px}.lft>.sheet::after,.bk>.sheet::after{content:'';position:absolute;top:0;height:850px;left:calc(var(--o,0px) + 564px);width:54px;background:linear-gradient(90deg,transparent,rgba(120,60,80,.05) 60%,rgba(120,60,80,.17))}
-.one>.spiral{left:-618px}
+.one>.spiral{left:-618px}.closed>.vic{visibility:hidden}
 .leaf{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}.leaf>.face{-webkit-backface-visibility:hidden;backface-visibility:hidden}.bk{transform:rotateY(180deg)}
 .lsh,.lsh2{position:absolute;inset:0;z-index:6;background:linear-gradient(90deg,rgba(90,50,60,.34),rgba(90,50,60,.12) 60%,rgba(90,50,60,.04));opacity:0}.lsh2{background:linear-gradient(90deg,transparent,rgba(90,50,60,.3))}
 .solo .fronte{left:0}.solo #frame.closed:not(.opening){transform:translateX(var(--cx,0px))}.solo #frame.closed #page{clip-path:inset(-90px -60px -70px calc(var(--o,0px) - 20px))}.fr .face{inset:0}
@@ -2854,7 +2854,7 @@ function render(){
 const ANNO=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
 /* months already past lie on the left, this one and the next ones stick out on the right */
 function mesi(k){const c=k===null?-1:MONTHS.findIndex(m=>m[0]===preOf(k));$('#mesi').innerHTML=ANNO.map((t,i)=>{const m=MONTHS[i];return`<button class="${i<c&&!solo?'l':'r'}${m?'':' no'}" style="top:${8+i*70}px" data-mo="${m?m[0]:'?'}" aria-label="${t}"${i===c?' aria-current="true"':''}><span>${t.slice(0,3)}</span></button>`}).join('')}
-function mark(u){const[k,z]=parse(u);if(/:/.test(u))document.documentElement.dataset.n=half1(k)?1-z:z;if(preOf(k)!==tabsFor)drawTabs(k);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===k?'page':'false'))}
+function mark(u){const[k,z]=parse(u);if(/:/.test(u))document.documentElement.dataset.n=z;if(preOf(k)!==tabsFor)drawTabs(k);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.p===k?'page':'false'))}
 let tabsFor=null;
 function drawTabs(k=cur){const p=preOf(k);if(p===tabsFor)return;tabsFor=p;mesi(k);$('#tabs').classList.toggle('many',baseOf(p).length>8);$('#tabs').classList.toggle('pack',baseOf(p).length>9);$('#tabs').innerHTML=baseOf(p).map(([k,t])=>`<button data-p="${p+k}" aria-label="${t.replace('Sett.','Settimana')}">${/^w[2-9]/.test(k)?`<span>Sett. </span>${k[1]}`:t}</button>`).join('');}
 const mBase=i=>(cur!=='track'&&state.pages.track.f['lc'+i])||MOODC[i][1]; // later months start from January's colours
@@ -3017,13 +3017,13 @@ const FLIP0=(()=>{
 /* a page is written "spread:half"; a month opens on the page with its name */
 const half1=k=>/cover$/.test(k)?1:0;
 const parse=u=>{const[k,s]=String(u).split(':');return[k,s===undefined?half1(k):+s]};
-const nth=(k,s)=>SPREADS.findIndex(x=>x[0]===k)*2+(half1(k)?1-s:s);
+const nth=(k,s)=>SPREADS.findIndex(x=>x[0]===k)*2+s;
 const LEAF=(()=>{
   let f=null;const root=document.documentElement.classList;
   const el=(c,p)=>{const e=document.createElement('div');e.className=c;p&&p.append(e);return e};
   const sheet=(u,p)=>{const e=el('sheet',p);if(!u){e.classList.add('v0');e.innerHTML='<div class="paper pl"></div>';return e}const[k,s]=parse(u);fill(e,k);e.classList.add('v'+s);e.querySelectorAll('.rib,.ear,.cover,.spiral,.an').forEach(x=>x.remove());return e};
-  /* what lies left of a page: the other half of its spread, or a clean page */
-  const lies=(u,p)=>{const[k,s]=u?parse(u):[];const e=sheet(u&&s?k+':0':null,p);e.style.setProperty('--o','0px');return e};
+  /* what lies left of a page is the page before it; before the very first one, a clean page */
+  const lies=(u,p)=>{const n=u?nth(...parse(u))-1:-1;return sheet(n<0?null:SPREADS[n>>1][0]+':'+(n&1),p)};
   function open(to,dir){
     root.add('turning');const ov=el('flip one');ov.setAttribute('aria-hidden','true');ov.inert=true;const now=cur+':'+side;let us=null;
     if(dir>0){const u=el('face',ov);sheet(to,u);us=el('lsh',u)}
@@ -3044,7 +3044,10 @@ const LEAF=(()=>{
 })();
 const FLIP={get on(){return FLIP0.on||LEAF.on},grab(t,d,l){solo?LEAF.grab(t,d):FLIP0.grab(t,d,l)},drag(e,y){LEAF.on?LEAF.drag(e):FLIP0.drag(e,y)},drop(ok){LEAF.on?LEAF.drop(ok):FLIP0.drop(ok)},turn(t,d){solo?LEAF.turn(t,d):FLIP0.turn(t,d)},finish(){LEAF.finish();FLIP0.finish()},drop0(){LEAF.drop0();FLIP0.drop0()}};
 /* which half is showing: everything else follows from two classes on the sheet */
-function vista(){const c=document.documentElement;c.classList.toggle('solo',solo);c.dataset.n=half1(cur)?1-side:side;page.classList.toggle('v0',solo&&!side);page.classList.toggle('v1',solo&&!!side);$('#frame').style.setProperty('--ox',solo&&side?618:0);
+function vista(){
+  document.querySelectorAll('.vic').forEach(e=>e.remove());
+  if(solo&&!side&&nth(cur,0)){const v=document.createElement('div');v.className='flip one vic';v.inert=true;v.setAttribute('aria-hidden','true');v.innerHTML='<div class="face lft"></div>';LEAF.lies(cur+':0',v.firstChild);v.insertAdjacentHTML('beforeend',spiral());page.after(v)}
+  const c=document.documentElement;c.classList.toggle('solo',solo);c.dataset.n=side;page.classList.toggle('v0',solo&&!side);page.classList.toggle('v1',solo&&!!side);$('#frame').style.setProperty('--ox',solo&&side?618:0);
   const r=page.getBoundingClientRect();page.querySelectorAll('.lay :is(input,textarea,button,a)').forEach(e=>{const q=solo&&e.getBoundingClientRect();e.inert=!!q&&((q.left+q.width/2-r.left)/(r.width/SW)>R)!==!!side})}
 stage.addEventListener('click',e=>{if(!solo||zoom||FLIP.on||DRAWN.on||BOOK.shut||!e.detail||e.target.closest('.it,button,input,textarea,a,label,.ball,.fronte'))return;if(pt(e).x-side*R<-8)step(-1)});
 page.addEventListener('pointerdown',e=>{if(!solo)side=pt(e).x>R?1:0},true);
@@ -3052,7 +3055,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)');
 /* go to a spread by turning the page towards it */
 function turn(u){FLIP.finish();let[k,z]=parse(u);if(!state.pages[k]||(k===cur&&!solo))return;if(solo&&k===cur&&!/:/.test(u))z=1-side;const a=document.activeElement;if(a&&a!==document.body&&page.contains(a))a.blur();
   const t=solo?k+':'+z:k;if(calm.matches||zoom)return go(t);FLIP.turn(t,nth(k,z)>nth(cur,solo?side:z)?1:-1)}
-const beside=d=>{if(solo){const n=nth(cur,side)+d,q=SPREADS[n>>1];if(n<0||!q)return null;return q[0]+':'+(half1(q[0])?1-(n&1):n&1)}const n=SPREADS[SPREADS.findIndex(x=>x[0]===cur)+d];return n?n[0]:null};
+const beside=d=>{if(solo){const n=nth(cur,side)+d,q=SPREADS[n>>1];if(n<0||!q)return null;return q[0]+':'+(n&1)}const n=SPREADS[SPREADS.findIndex(x=>x[0]===cur)+d];return n?n[0]:null};
 { // swipe: a sideways stroke anywhere on the journal, except on stickers and in the text being written
   let w=null,mute=0;
   const field=t=>t.closest('input,textarea,[contenteditable=true]');
